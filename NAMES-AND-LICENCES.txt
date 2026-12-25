@@ -496,3 +496,13 @@ lang-id-voxlingua107-ecapa-Q8_0.gguf
   The texts its maker, or whoever converted it, put beside it: licences/lang-id-voxlingua107-ecapa/
   An exact copy of https://huggingface.co/handy-computer/lang-id-voxlingua107-ecapa-gguf/blob/e59f0f3847e77723b7d58447ef9456fa0c7e9436/lang-id-voxlingua107-ecapa-Q8_0.gguf
   SHA-256 063e6cb0af3d53085fc7d68356dfde5ecee2ffa7bc79855f7e4ff930081bfe3a
+
+
+silero-vad-v6.2-F32.gguf
+  Silero VAD: it only finds where speech begins and ends
+  silero-vad by Silero Team, MIT, https://github.com/snakers4/silero-vad
+  Written as GGUF by Handy Computer, the maker of transcribe.cpp.
+  Licence: MIT, licences/MIT.txt
+  The texts its maker, or whoever converted it, put beside it: licences/silero-vad/
+  An exact copy of https://huggingface.co/handy-computer/silero-vad-v6.2-gguf/blob/a9b2d61c20ae4ddf3644edb34969e8185a485448/silero-vad-v6.2-F32.gguf
+  SHA-256 0d871a800c420fdd5d1b17a3aea4296d1c39608f0ff4a9295eb76457eb1c88e6

@@ -72,6 +72,7 @@ For some languages the app offers others too: a smaller one, a larger one, or on
 | Ukrainian | [Parakeet UK v3](https://huggingface.co/ihnatov-yuri/parakeet-tdt-0.6b-v3-uk)<br>Yurii Ihnatov | CC BY 4.0 | [parakeet-tdt-0.6b-v3-uk-Q8_0.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/parakeet-tdt-0.6b-v3-uk-Q8_0.gguf) | 740 MB |
 | Urdu | [Urdu FastConformer](https://huggingface.co/umairmukati/urdu-fastconformer)<br>umairmukati | CC BY 4.0 | [urdu-fastconformer-Q8_0.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/urdu-fastconformer-Q8_0.gguf) | 135 MB |
 | Any (it only tells which language is spoken) | [Language listener (ECAPA-TDNN, VoxLingua107)](https://huggingface.co/speechbrain/lang-id-voxlingua107-ecapa)<br>SpeechBrain | Apache 2.0 | [lang-id-voxlingua107-ecapa-Q8_0.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/lang-id-voxlingua107-ecapa-Q8_0.gguf) | 27 MB |
+| Any (it only finds where speech begins and ends) | [Silero VAD](https://github.com/snakers4/silero-vad)<br>Silero Team | MIT | [silero-vad-v6.2-F32.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/silero-vad-v6.2-F32.gguf) | 1.2 MB |
 
 ## What was changed
 
