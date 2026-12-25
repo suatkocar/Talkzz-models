@@ -200,7 +200,7 @@
    "sha256": "30daa15e3ce5a284ddbec06f0a240cb37f04a198b21ca5c3089b284fc6dcfa8f"
   },
   "buzz-afrikaans": {
-   "file": "buzzasr-afrikaans-whisper-large-v3-Q4_K.gguf",
+   "file": "buzzasr-afrikaans-whisper-large-v3-Q5_K.gguf",
    "model": "BuzzASR Afrikaans",
    "maker": "BuzzASR",
    "languages": [
@@ -221,11 +221,11 @@
     "bytes": 3087130976,
     "sha256": "f8f7f1156367e338ac66416eda43f6f7a5360ea89996acf94016ef31f6cc1832"
    },
-   "changed": "The weights of BuzzASR/afrikaans as published by BuzzASR, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
-   "bits": 4,
+   "changed": "The weights of BuzzASR/afrikaans as published by BuzzASR, written in the GGUF format of transcribe.cpp, the large matrices rounded to 5 bit. Nothing was trained further.",
+   "bits": 5,
    "base": "whisper-turbo",
-   "bytes": 901543008,
-   "sha256": "3e2535e335168c95fcc5ac5695bd061046672b9f62af89b139de9e8098712108"
+   "bytes": 1093342368,
+   "sha256": "d7d7055291f296fe008338b62a4303cbfdf61a48c0bd73bfaa3463472f688813"
   },
   "lapillus-armenian": {
    "file": "lapillus-v3-armenian-Q8_0.gguf",

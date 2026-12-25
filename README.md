@@ -20,7 +20,7 @@ Talkzz fetches the right one by itself. You need this page only to see whose wor
 
 | Language | Model | Licence | File | Size |
 | --- | --- | --- | --- | ---: |
-| Afrikaans | [BuzzASR Afrikaans](https://huggingface.co/BuzzASR/afrikaans) ✱<br>Shivam Singh, Aditya Yadavalli, Catherine Arnett and Alex Warstadt | MIT | [buzzasr-afrikaans-whisper-large-v3-Q4_K.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/buzzasr-afrikaans-whisper-large-v3-Q4_K.gguf) | 902 MB |
+| Afrikaans | [BuzzASR Afrikaans](https://huggingface.co/BuzzASR/afrikaans) ✱<br>Shivam Singh, Aditya Yadavalli, Catherine Arnett and Alex Warstadt | MIT | [buzzasr-afrikaans-whisper-large-v3-Q5_K.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/buzzasr-afrikaans-whisper-large-v3-Q5_K.gguf) | 1.09 GB |
 | Armenian | [Lapillus-v3](https://huggingface.co/davitlive5/Lapillus-v3) ✱<br>Davit Ghazaryan | CC BY 4.0 | [lapillus-v3-armenian-Q8_0.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/lapillus-v3-armenian-Q8_0.gguf) | 135 MB |
 | Azerbaijani | [Whisper Turbo Azerbaijani](https://huggingface.co/hasan0v/whisper-turbo-az)<br>hasan0v | Apache 2.0 | [ggml-turbo-az-q5_0.bin](https://github.com/suatkocar/Talkzz-models/releases/download/1/ggml-turbo-az-q5_0.bin) | 574 MB |
 | Cantonese | [Qwen3-ASR 0.6B, Cantonese (Hong Kong)](https://huggingface.co/koelony/Qwen3-ASR-0.6B-Cantonese-HK)<br>koelony | Apache 2.0 | [Qwen3-ASR-0.6B-Cantonese-HK-transcribe-cpp-Q6_K.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/Qwen3-ASR-0.6B-Cantonese-HK-transcribe-cpp-Q6_K.gguf) | 690 MB |
@@ -47,7 +47,7 @@ Talkzz fetches the right one by itself. You need this page only to see whose wor
 
 ## What was changed
 
-**✱ Converted.** The model's maker publishes it in another format. Its numbers were written in the GGUF format of [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) and rounded to 4 or 8 bits, which makes the file smaller and quicker. Nothing was trained further. The program that does it is in [`make`](make): out of the maker's file it makes the same file again.
+**✱ Converted.** The model's maker publishes it in another format. Its numbers were written in the GGUF format of [transcribe.cpp](https://github.com/handy-computer/transcribe.cpp) and rounded to 4, 5 or 8 bits, which makes the file smaller and quicker. Nothing was trained further. The program that does it is in [`make`](make): out of the maker's file it makes the same file again.
 
 **All others** are exact copies of a file that its maker, or somebody named in [NAMES-AND-LICENCES.txt](NAMES-AND-LICENCES.txt), has published. Four of them have a clearer name here.
 

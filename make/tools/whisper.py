@@ -16,6 +16,8 @@ NAMES = [(r"\.conv1\.", ".conv.0."), (r"\.conv2\.", ".conv.1."), (r"\.embed_posi
          (r"\.encoder_attn_layer_norm\.", ".norm_cross."), (r"^(dec\..*)\.self_attn_layer_norm\.", r"\1.norm_self."), (r"\.self_attn_layer_norm\.", ".norm_attn."), (r"\.final_layer_norm\.", ".norm_ffn."), (r"\.encoder_attn\.", ".cross_attn."),
          (r"^(enc\..*)\.self_attn\.", r"\1.attn."), (r"\.q_proj\.", ".q."), (r"\.k_proj\.", ".k."), (r"\.v_proj\.", ".v."), (r"\.out_proj\.", ".out."), (r"\.fc1\.", ".ffn.fc1."), (r"\.fc2\.", ".ffn.fc2.")]
 
+KINDS = {4: (Q.Q4_K, 14), 5: (Q.Q5_K, 16), 8: (Q.Q8_0, 7)}  # bits: the kind of number, and what the file calls the whole
+
 
 def engine_name(n):
     n = n.removeprefix("model.").replace("encoder.", "enc.", 1).replace("decoder.", "dec.", 1)
@@ -55,7 +57,7 @@ def write(sources, head, out, recipe, card, beside):
 
     wr = GGUFWriter(out, "whisper")
     card(wr)
-    new = {"stt.whisper.decoder.n_layers": has, "stt.variant": recipe["name"], "general.file_type": 14 if recipe["bits"] == 4 else 7}
+    new = {"stt.whisper.decoder.n_layers": has, "stt.variant": recipe["name"], "general.file_type": KINDS[recipe["bits"]][1]}
     if others:
         new["tokenizer.ggml.tokens"] = table
         new["tokenizer.ggml.merges"] = [x for x in beside("merges.txt").decode().splitlines() if x and not x.startswith("#version")]
@@ -73,7 +75,7 @@ def write(sources, head, out, recipe, card, beside):
         if kind in (Q.F32, Q.F16):
             wr.add_tensor(name, x)
         else:
-            kind = Q.Q4_K if recipe["bits"] == 4 else Q.Q8_0
+            kind = KINDS[recipe["bits"]][0]
             wr.add_tensor(name, rounded(x, kind), raw_dtype=kind)
     if where:
         raise SystemExit(f"these tensors have found no place: {sorted(where)[:9]}")

@@ -2,14 +2,14 @@ The speech model files of Talkzz: who made each, what it is built on, what was c
 The texts of the licences lie in the folder "licences" of https://github.com/suatkocar/Talkzz-models.
 
 
-buzzasr-afrikaans-whisper-large-v3-Q4_K.gguf
+buzzasr-afrikaans-whisper-large-v3-Q5_K.gguf
   BuzzASR Afrikaans, for Afrikaans
   BuzzASR Afrikaans by Shivam Singh, Aditya Yadavalli, Catherine Arnett and Alex Warstadt (Findings of EMNLP 2026), MIT licence, https://huggingface.co/BuzzASR/afrikaans
   Trained further from Whisper large v3 by OpenAI (Apache 2.0).
   Licence: MIT, licences/MIT.txt
-  Changed for Talkzz: The weights of BuzzASR/afrikaans as published by BuzzASR, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Changed for Talkzz: The weights of BuzzASR/afrikaans as published by BuzzASR, written in the GGUF format of transcribe.cpp, the large matrices rounded to 5 bit. Nothing was trained further.
   Made from https://huggingface.co/BuzzASR/afrikaans/blob/5099dcbb5b84f33c58ad451a2184ca4346f849e3/model.safetensors
-  SHA-256 3e2535e335168c95fcc5ac5695bd061046672b9f62af89b139de9e8098712108
+  SHA-256 d7d7055291f296fe008338b62a4303cbfdf61a48c0bd73bfaa3463472f688813
 
 
 lapillus-v3-armenian-Q8_0.gguf
