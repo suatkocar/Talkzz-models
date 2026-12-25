@@ -1,4 +1,4 @@
-The speech model files of Talkzz: who made each, what it is built on, what was changed.
+The model files of Talkzz: who made each, what it is built on, what was changed.
 The texts of the licences lie in the folder "licences" of https://github.com/suatkocar/Talkzz-models.
 
 
@@ -506,3 +506,13 @@ silero-vad-v6.2-F32.gguf
   The texts its maker, or whoever converted it, put beside it: licences/silero-vad/
   An exact copy of https://huggingface.co/handy-computer/silero-vad-v6.2-gguf/blob/a9b2d61c20ae4ddf3644edb34969e8185a485448/silero-vad-v6.2-F32.gguf
   SHA-256 0d871a800c420fdd5d1b17a3aea4296d1c39608f0ff4a9295eb76457eb1c88e6
+
+
+Hy-MT3-1.8B-Q4_K_M.gguf
+  Hy-MT3 1.8B: it translates what you said, on your Mac
+  Hy-MT3-1.8B by Tencent, Apache 2.0, https://huggingface.co/tencent/Hy-MT3-1.8B
+  Written as GGUF and rounded by Tencent.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/hy-mt3-1.8b/
+  An exact copy of https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/blob/02969629feae5b30a9c084179517a5de188f8862/Hy-MT3-1.8B-Q4_K_M.gguf
+  SHA-256 bae6e591103654ff43ef0de7d1492f6e6df1f955505f6bb2cc52e86fc399a942

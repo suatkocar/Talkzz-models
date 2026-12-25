@@ -1,6 +1,6 @@
 # Talkzz models
 
-The speech models that [Talkzz](https://talkzz.app) can download and run on your Mac. With one of them, the app writes down what you say without sending your voice anywhere.
+The models that [Talkzz](https://talkzz.app) can download and run on your Mac. With one of them, the app writes down what you say without sending your voice anywhere.
 
 **None of these models is ours.** People and institutes all over the world trained them and gave them to everybody. For each language, Talkzz offers the one that did best in our tests. The files lie here so that the app always gets exactly the file it was tested with.
 
@@ -73,6 +73,14 @@ For some languages the app offers others too: a smaller one, a larger one, or on
 | Urdu | [Urdu FastConformer](https://huggingface.co/umairmukati/urdu-fastconformer)<br>umairmukati | CC BY 4.0 | [urdu-fastconformer-Q8_0.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/urdu-fastconformer-Q8_0.gguf) | 135 MB |
 | Any (it only tells which language is spoken) | [Language listener (ECAPA-TDNN, VoxLingua107)](https://huggingface.co/speechbrain/lang-id-voxlingua107-ecapa)<br>SpeechBrain | Apache 2.0 | [lang-id-voxlingua107-ecapa-Q8_0.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/lang-id-voxlingua107-ecapa-Q8_0.gguf) | 27 MB |
 | Any (it only finds where speech begins and ends) | [Silero VAD](https://github.com/snakers4/silero-vad)<br>Silero Team | MIT | [silero-vad-v6.2-F32.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/silero-vad-v6.2-F32.gguf) | 1.2 MB |
+
+## For translation
+
+This one does not listen. It translates what you said, on your Mac.
+
+| Language | Model | Licence | File | Size |
+| --- | --- | --- | --- | ---: |
+| 55 languages | [Hy-MT3 1.8B](https://huggingface.co/tencent/Hy-MT3-1.8B)<br>Tencent | Apache 2.0 | [Hy-MT3-1.8B-Q4_K_M.gguf](https://github.com/suatkocar/Talkzz-models/releases/download/1/Hy-MT3-1.8B-Q4_K_M.gguf) | 1.35 GB |
 
 ## What was changed
 
