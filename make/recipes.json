@@ -1,0 +1,469 @@
+{
+ "note": "One entry for each file that make.py makes. names: what has to be told wherever the file is offered. engine: only where the engine needs a change first. bytes and sha256 are those of the finished file.",
+ "files": {
+  "koyal-telugu": {
+   "file": "koyal-telugu-120m-Q8_0.gguf",
+   "model": "Koyal Telugu 120M 1.0",
+   "maker": "Adalat AI",
+   "languages": [
+    "te"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "Koyal Telugu 120M 1.0 by Adalat AI, CC BY 4.0, https://huggingface.co/adalat-ai/koyal-te-120m-1.0",
+    "Koyal began as MahaDhwani, a Conformer that AI4Bharat trained on 279,000 hours of speech in 22 Indian languages (MIT licence, https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer)."
+   ],
+   "source": {
+    "repo": "adalat-ai/koyal-te-120m-1.0",
+    "commit": "1f301af81e7865326e204c6ad90772b4b50c0c03",
+    "path": "koyal-te-120m-1.0.nemo",
+    "bytes": 480921600,
+    "sha256": "50092d798cd2136e2c14593070eaa6cb2ee704e70f5515499187b7ccdf4a58c5"
+   },
+   "changed": "The weights of adalat-ai/koyal-te-120m-1.0 as published by Adalat AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.",
+   "bits": 8,
+   "base": "parakeet-110m",
+   "engine": "needs striding-for-0.6.0.patch",
+   "bytes": 148511200,
+   "sha256": "4e7de483cbacfd088f19fe94b2049eeafdc6604bfcde75d3934f9386aa4f30b6"
+  },
+  "koyal-kannada": {
+   "file": "koyal-kannada-120m-Q4_K_M.gguf",
+   "model": "Koyal Kannada 120M 1.0",
+   "maker": "Adalat AI",
+   "languages": [
+    "kn"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "Koyal Kannada 120M 1.0 by Adalat AI, CC BY 4.0, https://huggingface.co/adalat-ai/koyal-kn-120m-1.0",
+    "Koyal began as MahaDhwani, a Conformer that AI4Bharat trained on 279,000 hours of speech in 22 Indian languages (MIT licence, https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer)."
+   ],
+   "source": {
+    "repo": "adalat-ai/koyal-kn-120m-1.0",
+    "commit": "a169f0b9514dbc30ef8cca274430d160bf435341",
+    "path": "koyal-kn-120m-1.0.nemo",
+    "bytes": 480921600,
+    "sha256": "78aa892a6b2aba67f5deb463d71f60b4e0e1468db19a40e280b7faa2cacfee54"
+   },
+   "changed": "The weights of adalat-ai/koyal-kn-120m-1.0 as published by Adalat AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further. Its second decoder (CTC) is left out.",
+   "bits": 4,
+   "base": "parakeet-110m",
+   "engine": "needs striding-for-0.6.0.patch",
+   "bytes": 101161920,
+   "sha256": "a81f3f2114a553deb7f462f7603537cbe4d779a24277f663dff340b2927d32f6"
+  },
+  "koyal-malayalam": {
+   "file": "koyal-malayalam-120m-Q4_K_M.gguf",
+   "model": "Koyal Malayalam 120M 1.0",
+   "maker": "Adalat AI",
+   "languages": [
+    "ml"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "Koyal Malayalam 120M 1.0 by Adalat AI, CC BY 4.0, https://huggingface.co/adalat-ai/koyal-ml-120m-1.0",
+    "Koyal began as MahaDhwani, a Conformer that AI4Bharat trained on 279,000 hours of speech in 22 Indian languages (MIT licence, https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer)."
+   ],
+   "source": {
+    "repo": "adalat-ai/koyal-ml-120m-1.0",
+    "commit": "8135bc822466bf70d75c238041c585040b56e9f8",
+    "path": "koyal-ml-120m-1.0.nemo",
+    "bytes": 480931840,
+    "sha256": "96a69cab106eee4075c3fdae1e32e75f8590467ed8c6abcf91f3bf039b0c3c4e"
+   },
+   "changed": "The weights of adalat-ai/koyal-ml-120m-1.0 as published by Adalat AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further. Its second decoder (CTC) is left out.",
+   "bits": 4,
+   "base": "parakeet-110m",
+   "engine": "needs striding-for-0.6.0.patch",
+   "bytes": 101162208,
+   "sha256": "89d6802914845990f941be57cef9da9cf9a6c21d4259404d1b57ddab66deaa51"
+  },
+  "addis-swahili": {
+   "file": "addis-scribe-swahili-streaming-Q4_K_M.gguf",
+   "model": "Addis Scribe Streaming: Swahili",
+   "maker": "Addis AI",
+   "languages": [
+    "sw"
+   ],
+   "licence": {
+    "id": "openmdw-1.1",
+    "link": "https://openmdw.ai/license/1-1/"
+   },
+   "names": [
+    "Addis Scribe Streaming: Swahili, made by Addis AI (https://addisassistant.com), OpenMDW 1.1, https://huggingface.co/addisai/addis-scribe-swahili-streaming",
+    "Trained further from nemotron-3.5-swahili-streaming-asr by Tonykip (OpenMDW 1.1), which is built on Nemotron 3.5 ASR Streaming 0.6B by NVIDIA Corporation (OpenMDW 1.1)."
+   ],
+   "source": {
+    "repo": "addisai/addis-scribe-swahili-streaming",
+    "commit": "f9d460131702f6463c391c8dbc47192d519c77b8",
+    "path": "addis-scribe-swahili-streaming.nemo",
+    "bytes": 2606909440,
+    "sha256": "ca8c4b7bb26357a5f52ba1f555e6e1c9d84e8562e0a111184e6c0ddfcd2906d7"
+   },
+   "changed": "The weights of addisai/addis-scribe-swahili-streaming as published by Addis AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further. Its second decoder (CTC) is left out.",
+   "bits": 4,
+   "base": "nemotron-3.5",
+   "bytes": 495831264,
+   "sha256": "d472d8cba370cbcfdd5ea0136403f42c0f0140e750b9ff7404d9f3b6dd7a8d4a"
+  },
+  "pathumma-thai": {
+   "file": "pathumma-thai-fastconformer-Q8_0.gguf",
+   "model": "Pathumma STT Fastconformer RNNT Large (TH)",
+   "maker": "NECTEC, Thailand",
+   "languages": [
+    "th"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "Pathumma STT Fastconformer RNNT Large (TH) by Wayupuk Sommuang, Siwakorn Kaewwichai, Sakson Bunta and Pattara Tipaksorn, NECTEC, CC BY 4.0, https://huggingface.co/nectec/Pathumma-stt-th-fastconformer-rnnt-large",
+    "Trained further from stt_en_fastconformer_transducer_large by NVIDIA (CC BY 4.0)."
+   ],
+   "source": {
+    "repo": "nectec/Pathumma-stt-th-fastconformer-rnnt-large",
+    "commit": "c9074ec12890932fe8bfe2e0380b52612201a596",
+    "path": "pathumma-stt-th-fastconformer-rnnt-large.nemo",
+    "bytes": 462479360,
+    "sha256": "da2a54dd50e7a4cb6c7482737094f15282ae70db65c844708bae774204bb01a8"
+   },
+   "changed": "The weights of nectec/Pathumma-stt-th-fastconformer-rnnt-large as published by NECTEC, Thailand, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further.",
+   "bits": 8,
+   "base": "parakeet-110m",
+   "bytes": 136798816,
+   "sha256": "dea7b785b9ed171c9b5113ab28bda5f906def64f90b350054891d480f661e030"
+  },
+  "nvidia-kazakh": {
+   "file": "nvidia-fastconformer-kazakh-russian-Q8_0.gguf",
+   "model": "STT Kk-Ru FastConformer Hybrid Large",
+   "maker": "NVIDIA",
+   "languages": [
+    "kk"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "STT Kk-Ru FastConformer Hybrid Large by NVIDIA, CC BY 4.0, https://huggingface.co/nvidia/stt_kk_ru_fastconformer_hybrid_large"
+   ],
+   "source": {
+    "repo": "nvidia/stt_kk_ru_fastconformer_hybrid_large",
+    "commit": "210ec96475d6eea3a0adaeb95d8180c167aadae1",
+    "path": "stt_kk_ru_fastconformer_hybrid_large.nemo",
+    "bytes": 459192320,
+    "sha256": "44268f50f8f1f1fbc11292694516e6e93c5bd660e5994652a6240d0dd653bec7"
+   },
+   "changed": "The weights of nvidia/stt_kk_ru_fastconformer_hybrid_large as published by NVIDIA, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.",
+   "bits": 8,
+   "base": "parakeet-110m",
+   "bytes": 135306976,
+   "sha256": "4d17a1320c8e2ab0aa7701afbcca83e24c36c2fafe8261226c93d064d45d42c3"
+  },
+  "ivrit-hebrew": {
+   "file": "ivrit-whisper-large-v3-turbo-Q4_K.gguf",
+   "model": "ivrit.ai Whisper large v3 turbo",
+   "maker": "ivrit.ai",
+   "languages": [
+    "he"
+   ],
+   "licence": {
+    "id": "apache-2.0",
+    "link": "https://www.apache.org/licenses/LICENSE-2.0"
+   },
+   "names": [
+    "ivrit.ai Whisper large v3 turbo by ivrit.ai, Apache 2.0, https://huggingface.co/ivrit-ai/whisper-large-v3-turbo",
+    "Trained further from Whisper large v3 turbo by OpenAI (MIT licence)."
+   ],
+   "source": {
+    "repo": "ivrit-ai/whisper-large-v3-turbo",
+    "commit": "f33172a8c3c6efbc040a7200e00835257cac0447",
+    "path": "model.safetensors",
+    "bytes": 3235581408,
+    "sha256": "600f71638a2c8e674a9bead39ddc16553efc969541e0b74e74e25572b58e1a58"
+   },
+   "changed": "The weights of ivrit-ai/whisper-large-v3-turbo as published by ivrit.ai, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
+   "bits": 4,
+   "base": "whisper-turbo",
+   "bytes": 486185024,
+   "sha256": "30daa15e3ce5a284ddbec06f0a240cb37f04a198b21ca5c3089b284fc6dcfa8f"
+  },
+  "buzz-afrikaans": {
+   "file": "buzzasr-afrikaans-whisper-large-v3-Q4_K.gguf",
+   "model": "BuzzASR Afrikaans",
+   "maker": "BuzzASR",
+   "languages": [
+    "af"
+   ],
+   "licence": {
+    "id": "mit",
+    "link": "https://opensource.org/license/mit"
+   },
+   "names": [
+    "BuzzASR Afrikaans by Shivam Singh, Aditya Yadavalli, Catherine Arnett and Alex Warstadt (Findings of EMNLP 2026), MIT licence, https://huggingface.co/BuzzASR/afrikaans",
+    "Trained further from Whisper large v3 by OpenAI (Apache 2.0)."
+   ],
+   "source": {
+    "repo": "BuzzASR/afrikaans",
+    "commit": "5099dcbb5b84f33c58ad451a2184ca4346f849e3",
+    "path": "model.safetensors",
+    "bytes": 3087130976,
+    "sha256": "f8f7f1156367e338ac66416eda43f6f7a5360ea89996acf94016ef31f6cc1832"
+   },
+   "changed": "The weights of BuzzASR/afrikaans as published by BuzzASR, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
+   "bits": 4,
+   "base": "whisper-turbo",
+   "bytes": 901543008,
+   "sha256": "3e2535e335168c95fcc5ac5695bd061046672b9f62af89b139de9e8098712108"
+  },
+  "lapillus-armenian": {
+   "file": "lapillus-v3-armenian-Q8_0.gguf",
+   "model": "Lapillus-v3",
+   "maker": "Davit Ghazaryan",
+   "languages": [
+    "hy"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "Lapillus-v3 by Davit Ghazaryan, CC BY 4.0, https://huggingface.co/davitlive5/Lapillus-v3"
+   ],
+   "source": {
+    "repo": "davitlive5/Lapillus-v3",
+    "commit": "a1f152f32b06c808e330b1d675f3dab6a28aaefc",
+    "path": "Lapillus-v3.nemo",
+    "bytes": 459243520,
+    "sha256": "c587249d808f7382385cf0886c5a41ca5517c0012e3393f5c6afb7880d7ecb9d"
+   },
+   "changed": "The weights of davitlive5/Lapillus-v3 as published by Davit Ghazaryan, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.",
+   "bits": 8,
+   "base": "parakeet-110m",
+   "bytes": 135372832,
+   "sha256": "45614b1b2474c9a3e4f4c40b1f722c7ef4c1b5dc9de8aedb08009c6cef423a53"
+  },
+  "thewhisper": {
+   "file": "thewhisper-large-v3-turbo-Q4_K.gguf",
+   "model": "TheWhisper large v3 turbo",
+   "maker": "TheStage AI",
+   "languages": [
+    "en",
+    "ar",
+    "bg",
+    "bn",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "es",
+    "et",
+    "fa",
+    "fi",
+    "fr",
+    "hi",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "lt",
+    "lv",
+    "ms",
+    "mt",
+    "nl",
+    "no",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sk",
+    "sl",
+    "sv",
+    "th",
+    "tl",
+    "tr",
+    "uk",
+    "vi",
+    "zh"
+   ],
+   "licence": {
+    "id": "cc-by-4.0",
+    "link": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "names": [
+    "TheWhisper large v3 turbo by TheStage AI, CC BY 4.0, https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo",
+    "Built on Whisper large v3 turbo by OpenAI (MIT licence)."
+   ],
+   "source": {
+    "repo": "TheStageAI/thewhisper-large-v3-turbo",
+    "commit": "6990767a4b1c15bd7d3a77ba6953236bc8acdb1d",
+    "path": "model.safetensors",
+    "bytes": 3235581408,
+    "sha256": "e64bba564f1a50277c1731e5b7a4722a8fa6c1bde0c3da4759f642dec0533002"
+   },
+   "changed": "The weights of TheStageAI/thewhisper-large-v3-turbo as published by TheStage AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
+   "bits": 4,
+   "base": "whisper-turbo",
+   "other_words": 582,
+   "bytes": 486189152,
+   "sha256": "62d2c88fc5f85e536c8dc59a3856f189af14e98594222a23508c17664ecf2dca"
+  },
+  "upelis-lithuanian": {
+   "file": "upelis-0.6b-lithuanian-Q4_K_M.gguf",
+   "model": "Upelis v1",
+   "maker": "Datolabs, MB",
+   "languages": [
+    "lt"
+   ],
+   "licence": {
+    "id": "openmdw-1.1",
+    "link": "https://openmdw.ai/license/1-1/"
+   },
+   "names": [
+    "Upelis v1, Copyright 2026 Datolabs, MB, OpenMDW 1.1, https://huggingface.co/datolabs/upelis-0.6b-lt-v1",
+    "A fine-tuned derivative of nvidia/nemotron-labs-unified-asr-0.6b by NVIDIA Corporation (OpenMDW 1.1).",
+    "Trained on LIEPA-3 by Vytautas Magnus University, Vilnius University and the Institute of the Lithuanian Language (CC BY 4.0; punctuation, capitals and numbers in the transcripts were changed) and on Mozilla Common Voice 22.0 (CC0). The maker's NOTICE has to go along with the file."
+   ],
+   "source": {
+    "repo": "datolabs/upelis-0.6b-lt-v1",
+    "commit": "e1e54363ca6e24515f6a16982b26078e06e385e0",
+    "path": "upelis-0.6b-lt-v1.nemo",
+    "bytes": 2507796480,
+    "sha256": "cfd2d9f1a10c2c764a932a2802c6b981ae7567b8a624f637a5cbb55e7258c0ef",
+    "texts": [
+     "LICENSE",
+     "NOTICE"
+    ]
+   },
+   "changed": "The weights of datolabs/upelis-0.6b-lt-v1 as published by Datolabs, MB, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
+   "bits": 4,
+   "base": "nemotron-unified",
+   "bytes": 485229216,
+   "sha256": "61de0dc6cae08dc9ae1fd023c9c33a9bf8a9818790dfbaeaec8ab2a002b1d761"
+  },
+  "nos-galician": {
+   "file": "nos-galician-whisper-large-v3-turbo-Q4_K.gguf",
+   "model": "Whisper large v3 turbo, Galician, v1.0",
+   "maker": "Proxecto Nós",
+   "languages": [
+    "gl"
+   ],
+   "licence": {
+    "id": "apache-2.0",
+    "link": "https://www.apache.org/licenses/LICENSE-2.0"
+   },
+   "names": [
+    "Whisper Large-v3-Turbo (Galician Fine-Tuned) by Proxecto Nós, Universidade de Santiago de Compostela, Apache 2.0, https://huggingface.co/proxectonos/whisper-large-v3-turbo-gl-v1.0",
+    "Trained further from Whisper large v3 turbo by OpenAI (MIT licence)."
+   ],
+   "source": {
+    "repo": "proxectonos/whisper-large-v3-turbo-gl-v1.0",
+    "commit": "9395c7fcc24760ffdf10d665fff3b2a119d0758a",
+    "path": "model.safetensors",
+    "bytes": 3235581408,
+    "sha256": "3ab2fb12f0bd5784eacf6a5353a3eeba32f924f88a6f38edb55af1f78a898bd4"
+   },
+   "changed": "The weights of proxectonos/whisper-large-v3-turbo-gl-v1.0 as published by Proxecto Nós, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
+   "bits": 4,
+   "base": "whisper-turbo",
+   "bytes": 486185088,
+   "sha256": "8a3bc121220863e6a2bca9a390d94b3068c327fe9f9391afd6ce4e3021ed2d6d"
+  },
+  "bsc-catalan": {
+   "file": "bsc-catalan-whisper-large-v3-Q4_K.gguf",
+   "model": "Whisper large v3, Catalan, punctuated (3370 h)",
+   "maker": "Barcelona Supercomputing Center",
+   "languages": [
+    "ca"
+   ],
+   "licence": {
+    "id": "apache-2.0",
+    "link": "https://www.apache.org/licenses/LICENSE-2.0"
+   },
+   "names": [
+    "whisper-large-v3-ca-punctuated-3370h by the Language Technologies Unit, Barcelona Supercomputing Center, Apache 2.0, https://huggingface.co/BSC-LT/whisper-large-v3-ca-punctuated-3370h",
+    "Trained further from Whisper large v3 by OpenAI (Apache 2.0)."
+   ],
+   "source": {
+    "repo": "BSC-LT/whisper-large-v3-ca-punctuated-3370h",
+    "commit": "5a5fb60f977e349e9d8d1fac1ecbb945c1e81b0a",
+    "path": "pytorch_model-00001-of-00002.bin",
+    "bytes": 4993686017,
+    "sha256": "b473ec30dc0f60fecf7165a74d18ed49af5fadb087fa6bd7ec78e410e6eea33d",
+    "more": [
+     {
+      "path": "pytorch_model-00002-of-00002.bin",
+      "bytes": 1180727888,
+      "sha256": "e82334aef372a5938f7934a8c302c1b6618465aee8776a8500c3694a80ac8943"
+     }
+    ]
+   },
+   "changed": "The weights of BSC-LT/whisper-large-v3-ca-punctuated-3370h as published by the Barcelona Supercomputing Center, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.",
+   "bits": 4,
+   "base": "whisper-turbo",
+   "bytes": 901543168,
+   "sha256": "58d29f0e0745c3b23ffcd9635597685e948ec84fa5c395efa86a559f41aeca46"
+  }
+ },
+ "bases": {
+  "parakeet-110m": {
+   "repo": "handy-computer/parakeet-tdt_ctc-110m-gguf",
+   "commit": "1c3f0d5378fdd358905cc410a93ed9e64f52d170",
+   "path": "parakeet-tdt_ctc-110m-Q4_K_M.gguf",
+   "bytes": 89989600,
+   "first": 4194304,
+   "sha256_of_first": "d701a75ae6b37b5d32b23305f0f166b1d7c0f4ba09780fb5be2ec41ebe966264"
+  },
+  "nemotron-3.5": {
+   "repo": "handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf",
+   "commit": "53ce288f69326b415aeef030cfcb02a08a8096dd",
+   "path": "nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf",
+   "bytes": 495831520,
+   "first": 4194304,
+   "sha256_of_first": "30442316e485975a819655c8b51a6567516fbd9e8fc8738abd55eaddcada016f"
+  },
+  "nemotron-unified": {
+   "repo": "handy-computer/nemotron-labs-unified-asr-0.6b-gguf",
+   "commit": "b4e9896606dea32ab54d35ad8751e54864fb1af2",
+   "path": "nemotron-labs-unified-asr-0.6b-Q4_K_M.gguf",
+   "bytes": 485229440,
+   "first": 4194304,
+   "sha256_of_first": "712c1f7ec6ba1832f742947eadf9b8006d38fedc76074c67831882beb05412bf"
+  },
+  "whisper-turbo": {
+   "repo": "handy-computer/whisper-large-v3-turbo-gguf",
+   "commit": "18ada752005f5fddef499256f9a458d0b37a203a",
+   "path": "whisper-large-v3-turbo-Q8_0.gguf",
+   "bytes": 886381728,
+   "first": 4194304,
+   "sha256_of_first": "824d8c2c2a03dd8aa6e89945b0dffa67fda48841eb34a8beffbadf41eeeb7487"
+  }
+ },
+ "prove": {
+  "repo": "handy-computer/parakeet-tdt_ctc-110m-gguf",
+  "commit": "1c3f0d5378fdd358905cc410a93ed9e64f52d170",
+  "exact": {
+   "path": "parakeet-tdt_ctc-110m-F32.gguf",
+   "bytes": 456524064,
+   "sha256": "99701a7de4b2435e63efdf43db060f3dce723294fe028afc6f0852f406060d93"
+  },
+  "rounded": {
+   "path": "parakeet-tdt_ctc-110m-Q4_K_M.gguf",
+   "bytes": 89989600,
+   "sha256": "486414fd90185a8c8a4ced7c123cfb133ff4f7958426c6b8bd9049946b56b448"
+  }
+ }
+}

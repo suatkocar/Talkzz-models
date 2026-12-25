@@ -1,0 +1,290 @@
+The speech model files of Talkzz: who made each, what it is built on, what was changed.
+The texts of the licences lie in the folder "licences" of https://github.com/suatkocar/Talkzz-models.
+
+
+buzzasr-afrikaans-whisper-large-v3-Q4_K.gguf
+  BuzzASR Afrikaans, for Afrikaans
+  BuzzASR Afrikaans by Shivam Singh, Aditya Yadavalli, Catherine Arnett and Alex Warstadt (Findings of EMNLP 2026), MIT licence, https://huggingface.co/BuzzASR/afrikaans
+  Trained further from Whisper large v3 by OpenAI (Apache 2.0).
+  Licence: MIT, licences/MIT.txt
+  Changed for Talkzz: The weights of BuzzASR/afrikaans as published by BuzzASR, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Made from https://huggingface.co/BuzzASR/afrikaans/blob/5099dcbb5b84f33c58ad451a2184ca4346f849e3/model.safetensors
+  SHA-256 3e2535e335168c95fcc5ac5695bd061046672b9f62af89b139de9e8098712108
+
+
+lapillus-v3-armenian-Q8_0.gguf
+  Lapillus-v3, for Armenian
+  Lapillus-v3 by Davit Ghazaryan, CC BY 4.0, https://huggingface.co/davitlive5/Lapillus-v3
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of davitlive5/Lapillus-v3 as published by Davit Ghazaryan, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.
+  Made from https://huggingface.co/davitlive5/Lapillus-v3/blob/a1f152f32b06c808e330b1d675f3dab6a28aaefc/Lapillus-v3.nemo
+  SHA-256 45614b1b2474c9a3e4f4c40b1f722c7ef4c1b5dc9de8aedb08009c6cef423a53
+
+
+ggml-turbo-az-q5_0.bin
+  Whisper Turbo Azerbaijani, for Azerbaijani
+  Whisper Turbo Azerbaijani by hasan0v, Apache 2.0, https://huggingface.co/hasan0v/whisper-turbo-az
+  Trained further from azerbaijani-whisper-turbo by LocalDoc, which is built on Whisper large v3 turbo by OpenAI (MIT licence).
+  Converted and rounded by anarnuriyev0.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/whisper-turbo-az/
+  An exact copy of https://huggingface.co/anarnuriyev0/ses-models/blob/6ffe1c7a281e0f88124669d3bf6c97edc35e49c3/ggml-turbo-az-q5_0.bin
+  SHA-256 73f1f5eaa8a33a1f7fe174b1f3f2141dea21c6a2210bb7849d779048813fd667
+
+
+Qwen3-ASR-0.6B-Cantonese-HK-transcribe-cpp-Q6_K.gguf
+  Qwen3-ASR 0.6B, Cantonese (Hong Kong), for Cantonese
+  Qwen3-ASR 0.6B Cantonese (Hong Kong) by koelony (joe2643, sennett-lau), Apache 2.0, https://huggingface.co/koelony/Qwen3-ASR-0.6B-Cantonese-HK
+  Trained further from Qwen3-ASR 0.6B by the Qwen team, Alibaba Cloud (Apache 2.0).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/koelony/Qwen3-ASR-0.6B-Cantonese-HK-GGUF/blob/d682790b3c62852d7131597a311c7aa4409366b5/transcribe-cpp/Qwen3-ASR-0.6B-Cantonese-HK-transcribe-cpp-Q6_K.gguf
+  SHA-256 cf14fd38741804e2a7e526795318ebe404463304381a737b41d044398c23fc2f
+
+
+bsc-catalan-whisper-large-v3-Q4_K.gguf
+  Whisper large v3, Catalan, with punctuation, for Catalan
+  whisper-large-v3-ca-punctuated-3370h by the Language Technologies Unit, Barcelona Supercomputing Center, Apache 2.0, https://huggingface.co/BSC-LT/whisper-large-v3-ca-punctuated-3370h
+  Trained further from Whisper large v3 by OpenAI (Apache 2.0).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  Changed for Talkzz: The weights of BSC-LT/whisper-large-v3-ca-punctuated-3370h as published by the Barcelona Supercomputing Center, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Made from https://huggingface.co/BSC-LT/whisper-large-v3-ca-punctuated-3370h/blob/5a5fb60f977e349e9d8d1fac1ecbb945c1e81b0a/pytorch_model-00001-of-00002.bin
+  SHA-256 58d29f0e0745c3b23ffcd9635597685e948ec84fa5c395efa86a559f41aeca46
+
+
+SenseVoiceSmall-Q8_0.gguf
+  SenseVoiceSmall, for Chinese
+  SenseVoiceSmall by FunAudioLLM / FunASR, Alibaba Group, FunASR Model License 1.1, https://huggingface.co/FunAudioLLM/SenseVoiceSmall
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: FunASR Model License 1.1, licences/SenseVoiceSmall/MODEL_LICENSE.md
+  The texts its maker, or whoever converted it, put beside it: licences/SenseVoiceSmall/
+  An exact copy of https://huggingface.co/handy-computer/SenseVoiceSmall-gguf/blob/ff8f085a8fa2e5ccae0e849ef19ebc6dc18e608b/SenseVoiceSmall-Q8_0.gguf
+  SHA-256 6c759ee4c9748c9b3f7a5a60ca74f0f7e685fb9d45d1378fce7cfd62f59adf29
+
+
+cohere-transcribe-2.0-nano-Q4_K_M.gguf
+  Cohere Transcribe 2.0 Nano, for Arabic, Dutch, English, German, Greek, Italian, Korean, Portuguese, Spanish
+  Cohere Transcribe 2.0 Nano by Cohere and Cohere Labs, Apache 2.0, https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/handy-computer/cohere-transcribe-2.0-nano-gguf/blob/e964315c3683c5c767418452ccce0819f455ac11/cohere-transcribe-2.0-nano-Q4_K_M.gguf
+  SHA-256 96685bb54510d43e6cd7c729d02931a232466721cc4de3cec5d5d4f3438bcf81
+
+
+whisper-large-v3-turbo-et-verbatim-2604-q4_0.bin
+  Whisper large v3 turbo, Estonian, for Estonian
+  Whisper large v3 turbo Estonian, verbatim, by the Laboratory of Language Technology, Tallinn University of Technology (Aivo Olev, Tanel Alumäe), MIT, https://huggingface.co/TalTechNLP/whisper-large-v3-turbo-et-verbatim-2604
+  Trained further from Whisper large v3 turbo by OpenAI (MIT licence).
+  Converted and rounded by Aivo.
+  Licence: MIT, licences/MIT.txt
+  An exact copy of https://huggingface.co/Aivo/whisper-large-v3-turbo-et-verbatim-2604-ggml/blob/e2662ad36c2f0588633dddbed3564c30fa7ea967/ggml-model-q4_0.bin, which is called ggml-model-q4_0.bin there
+  SHA-256 b3786e0e258ab61c0129ca661abbabd7a328677a818b850aad45f539c27f4bf2
+
+
+nos-galician-whisper-large-v3-turbo-Q4_K.gguf
+  Whisper large v3 turbo, Galician, for Galician
+  Whisper Large-v3-Turbo (Galician Fine-Tuned) by Proxecto Nós, Universidade de Santiago de Compostela, Apache 2.0, https://huggingface.co/proxectonos/whisper-large-v3-turbo-gl-v1.0
+  Trained further from Whisper large v3 turbo by OpenAI (MIT licence).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  Changed for Talkzz: The weights of proxectonos/whisper-large-v3-turbo-gl-v1.0 as published by Proxecto Nós, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Made from https://huggingface.co/proxectonos/whisper-large-v3-turbo-gl-v1.0/blob/9395c7fcc24760ffdf10d665fff3b2a119d0758a/model.safetensors
+  SHA-256 8a3bc121220863e6a2bca9a390d94b3068c327fe9f9391afd6ce4e3021ed2d6d
+
+
+ivrit-whisper-large-v3-turbo-Q4_K.gguf
+  Whisper large v3 turbo, Hebrew, for Hebrew
+  ivrit.ai Whisper large v3 turbo by ivrit.ai, Apache 2.0, https://huggingface.co/ivrit-ai/whisper-large-v3-turbo
+  Trained further from Whisper large v3 turbo by OpenAI (MIT licence).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  Changed for Talkzz: The weights of ivrit-ai/whisper-large-v3-turbo as published by ivrit.ai, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Made from https://huggingface.co/ivrit-ai/whisper-large-v3-turbo/blob/f33172a8c3c6efbc040a7200e00835257cac0447/model.safetensors
+  SHA-256 30daa15e3ce5a284ddbec06f0a240cb37f04a198b21ca5c3089b284fc6dcfa8f
+
+
+whisper-large-v3-turbo-Q8_0.gguf
+  Whisper large v3 turbo, for Icelandic
+  Whisper large v3 turbo by OpenAI, MIT, https://huggingface.co/openai/whisper-large-v3-turbo
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: MIT, licences/MIT.txt
+  The texts its maker, or whoever converted it, put beside it: licences/whisper-large-v3-turbo/
+  An exact copy of https://huggingface.co/handy-computer/whisper-large-v3-turbo-gguf/blob/18ada752005f5fddef499256f9a458d0b37a203a/whisper-large-v3-turbo-Q8_0.gguf
+  SHA-256 257aa7ec9121c22c167d5e2c49e3e76b4ba0e6e27ebc13074eba0a80f8190220
+
+
+hkomi-transcribe-nano-ja-Q4_K_M.gguf
+  hKomi Transcribe Nano, for Japanese
+  hkomi-transcribe-nano-ja, Copyright 2026 hKomi, Apache 2.0, https://huggingface.co/hKomi/hkomi-transcribe-nano-ja
+  Derived from Cohere Transcribe 2.0 Nano by Cohere Labs (Apache 2.0).
+  Trained on Emilia-YODAS/JA (Amphion), YODAS v3 (ESPnet), FLEURS (Google), all CC BY 4.0, and Common Voice 22.0 (CC0); the full credits stand in its NOTICE.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/hkomi-transcribe-nano-ja/
+  An exact copy of https://huggingface.co/hKomi/hkomi-transcribe-nano-ja-GGUF/blob/7c11ed97e5334fda7b35b4e0af6aacc7e57d2197/hkomi-transcribe-nano-ja-Q4_K_M.gguf
+  SHA-256 0def9e5902a4d1e2807c1d265f11dbe693881f1537d413c97998eb3a1e0a3fb4
+
+
+koyal-kannada-120m-Q4_K_M.gguf
+  Koyal Kannada 120M 1.0, for Kannada
+  Koyal Kannada 120M 1.0 by Adalat AI, CC BY 4.0, https://huggingface.co/adalat-ai/koyal-kn-120m-1.0
+  Koyal began as MahaDhwani, a Conformer that AI4Bharat trained on 279,000 hours of speech in 22 Indian languages (MIT licence, https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of adalat-ai/koyal-kn-120m-1.0 as published by Adalat AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further. Its second decoder (CTC) is left out.
+  Made from https://huggingface.co/adalat-ai/koyal-kn-120m-1.0/blob/a169f0b9514dbc30ef8cca274430d160bf435341/koyal-kn-120m-1.0.nemo
+  SHA-256 a81f3f2114a553deb7f462f7603537cbe4d779a24277f663dff340b2927d32f6
+
+
+nvidia-fastconformer-kazakh-russian-Q8_0.gguf
+  FastConformer Hybrid Large, Kazakh and Russian, for Kazakh
+  STT Kk-Ru FastConformer Hybrid Large by NVIDIA, CC BY 4.0, https://huggingface.co/nvidia/stt_kk_ru_fastconformer_hybrid_large
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of nvidia/stt_kk_ru_fastconformer_hybrid_large as published by NVIDIA, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.
+  Made from https://huggingface.co/nvidia/stt_kk_ru_fastconformer_hybrid_large/blob/210ec96475d6eea3a0adaeb95d8180c167aadae1/stt_kk_ru_fastconformer_hybrid_large.nemo
+  SHA-256 4d17a1320c8e2ab0aa7701afbcca83e24c36c2fafe8261226c93d064d45d42c3
+
+
+whisper-large-v3-lv-late-cv19-q4_k.bin
+  Whisper large v3, Latvian, for Latvian
+  Whisper large v3 Latvian by AiLab.lv, Institute of Mathematics and Computer Science, University of Latvia, Apache 2.0, https://huggingface.co/AiLab-IMCS-UL/whisper-large-v3-lv-late-cv19
+  Trained further from Whisper large v3 by OpenAI (Apache 2.0).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/AiLab-IMCS-UL/whisper-large-v3-lv-late-cv19/blob/94d86513ea085c962af2bd689dd7d1122496e16d/ggml-model-q4_k.bin, which is called ggml-model-q4_k.bin there
+  SHA-256 5c706fede6acecc36a8f823d608848d4f066d54b45ebbd947e1bb5b8b6ab910c
+
+
+upelis-0.6b-lithuanian-Q4_K_M.gguf
+  Upelis v1, Lithuanian, for Lithuanian
+  Upelis v1, Copyright 2026 Datolabs, MB, OpenMDW 1.1, https://huggingface.co/datolabs/upelis-0.6b-lt-v1
+  A fine-tuned derivative of nvidia/nemotron-labs-unified-asr-0.6b by NVIDIA Corporation (OpenMDW 1.1).
+  Trained on LIEPA-3 by Vytautas Magnus University, Vilnius University and the Institute of the Lithuanian Language (CC BY 4.0; punctuation, capitals and numbers in the transcripts were changed) and on Mozilla Common Voice 22.0 (CC0). The maker's NOTICE has to go along with the file.
+  Licence: OpenMDW 1.1, licences/upelis/LICENSE
+  The texts its maker, or whoever converted it, put beside it: licences/upelis/
+  Changed for Talkzz: The weights of datolabs/upelis-0.6b-lt-v1 as published by Datolabs, MB, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Made from https://huggingface.co/datolabs/upelis-0.6b-lt-v1/blob/e1e54363ca6e24515f6a16982b26078e06e385e0/upelis-0.6b-lt-v1.nemo
+  SHA-256 61de0dc6cae08dc9ae1fd023c9c33a9bf8a9818790dfbaeaec8ab2a002b1d761
+
+
+ggml-macedonian-buzzasr-q5_0.bin
+  BuzzASR Macedonian, for Macedonian
+  BuzzASR Macedonian by Shivam Singh, Aditya Yadavalli, Catherine Arnett and Alex Warstadt, MIT, https://huggingface.co/BuzzASR/macedonian
+  Trained further from Whisper large v3 by OpenAI (Apache 2.0).
+  Converted and rounded by Chatsum.
+  Licence: MIT, licences/MIT.txt
+  The texts its maker, or whoever converted it, put beside it: licences/buzzasr-macedonian/
+  An exact copy of https://huggingface.co/Chatsum/whisper-large-v3-macedonian-ggml/blob/1282faf4c5a9a9117228849ebbbdd15a42bdd20e/ggml-macedonian-buzzasr-q5_0.bin
+  SHA-256 49c81024a4ad012b54c6a118afb018a31f5a368e628175e527d884bb6cffff4b
+
+
+koyal-malayalam-120m-Q4_K_M.gguf
+  Koyal Malayalam 120M 1.0, for Malayalam
+  Koyal Malayalam 120M 1.0 by Adalat AI, CC BY 4.0, https://huggingface.co/adalat-ai/koyal-ml-120m-1.0
+  Koyal began as MahaDhwani, a Conformer that AI4Bharat trained on 279,000 hours of speech in 22 Indian languages (MIT licence, https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of adalat-ai/koyal-ml-120m-1.0 as published by Adalat AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further. Its second decoder (CTC) is left out.
+  Made from https://huggingface.co/adalat-ai/koyal-ml-120m-1.0/blob/8135bc822466bf70d75c238041c585040b56e9f8/koyal-ml-120m-1.0.nemo
+  SHA-256 89d6802914845990f941be57cef9da9cf9a6c21d4259404d1b57ddab66deaa51
+
+
+sravaani-1.0-Q5_K_M.gguf
+  SraVaani 1.0, for Gujarati, Marathi, Nepali, Odia, Punjabi
+  SraVaani 1.0 by ARTPARK and the SPIRE Lab, Indian Institute of Science (Sujith Pulikodan, Agneedh Basu, Pavan Kumar J, Pranav D Bhat, Suryansh Shukla, Nihar Desai, Prasanta Kumar Ghosh), MIT, https://huggingface.co/ARTPARK-IISc/SraVaani-1.0
+  Converted and rounded by V3SPER.
+  Licence: MIT, licences/MIT.txt
+  The texts its maker, or whoever converted it, put beside it: licences/sravaani-1.0/
+  An exact copy of https://huggingface.co/V3SPER/sravaani-1.0-gguf/blob/28989d6c7e9dea41d41b234a5afada7aa6db82c9/sravaani-1.0-Q5_K_M.gguf
+  SHA-256 5d0214e174bdf30a8f67286e5beea625d2e80f636587c2d64695ea1b8812f778
+
+
+nb-whisper-small-q5_0.bin
+  NB-Whisper Small, for Norwegian
+  NB-Whisper Small by NB AI-Lab, National Library of Norway, Apache 2.0, https://huggingface.co/NbAiLab/nb-whisper-small
+  Trained further from Whisper small by OpenAI (Apache 2.0).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/NbAiLab/nb-whisper-small/blob/e9bb5cb83cb74c96239fd506163aa97cff2fce4c/ggml-model-q5_0.bin, which is called ggml-model-q5_0.bin there
+  SHA-256 2a9025afb6e825fc4ae6a46671e0cb2f43e62f1dec87270deea6fe61b5285a20
+
+
+whisper-large-v3-turbo-persian-Q4_K_M.gguf
+  Whisper large v3 turbo, Persian, for Persian
+  Whisper large v3 turbo, Persian, by givia, CC BY 4.0, https://huggingface.co/givia/whisper-large-v3-turbo-persian
+  Trained further from Whisper large v3 turbo by OpenAI (MIT licence).
+  Trained on FLEURS (Google, CC BY 4.0), YODAS2 (ESPnet and CMU, CC BY 3.0) and Creative Commons videos of 96 YouTube channels, which the model page lists by name.
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  An exact copy of https://huggingface.co/givia/whisper-large-v3-turbo-persian-gguf/blob/2016bfae1540e1bcd3bc97aab53bbf02a91b1760/whisper-large-v3-turbo-persian-Q4_K_M.gguf
+  SHA-256 43f7fe2f3b3eb9b1f24274f6c9d720ec54f708143650c1871d547f1b09ddbbb6
+
+
+addis-scribe-swahili-streaming-Q4_K_M.gguf
+  Addis Scribe Streaming, Swahili, for Swahili
+  Addis Scribe Streaming: Swahili, made by Addis AI (https://addisassistant.com), OpenMDW 1.1, https://huggingface.co/addisai/addis-scribe-swahili-streaming
+  Trained further from nemotron-3.5-swahili-streaming-asr by Tonykip (OpenMDW 1.1), which is built on Nemotron 3.5 ASR Streaming 0.6B by NVIDIA Corporation (OpenMDW 1.1).
+  Licence: OpenMDW 1.1, licences/upelis/LICENSE
+  Changed for Talkzz: The weights of addisai/addis-scribe-swahili-streaming as published by Addis AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further. Its second decoder (CTC) is left out.
+  Made from https://huggingface.co/addisai/addis-scribe-swahili-streaming/blob/f9d460131702f6463c391c8dbc47192d519c77b8/addis-scribe-swahili-streaming.nemo
+  SHA-256 d472d8cba370cbcfdd5ea0136403f42c0f0140e750b9ff7404d9f3b6dd7a8d4a
+
+
+kb-whisper-small-q5_0.bin
+  KB-Whisper Small, for Swedish
+  KB-Whisper Small by KBLab, National Library of Sweden (Leonora Vesterbacka, Faton Rekathati, Robin Kurtz, Justyna Sikora, Agnes Toftgård), Apache 2.0, https://huggingface.co/KBLab/kb-whisper-small
+  Trained further from Whisper small by OpenAI (Apache 2.0).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/KBLab/kb-whisper-small/blob/3564d61a42fc210ceaa55a22a96dd64478959c78/ggml-model-q5_0.bin, which is called ggml-model-q5_0.bin there
+  SHA-256 6768836a51abc902e420c613153e6d418c90ea2774e913274d02ab23170225b7
+
+
+sravaani-1.5-Q4_K_M.gguf
+  SraVaani 1.5, for Assamese, Tamil
+  SraVaani 1.5 by ARTPARK and the SPIRE Lab, Indian Institute of Science (Sujith Pulikodan, Agneedh Basu, Pavan Kumar J, Pranav D Bhat, Suryansh Shukla, Nihar Desai, Prasanta Kumar Ghosh), MIT, https://huggingface.co/ARTPARK-IISc/SraVaani-1.5
+  Converted and rounded by RamanaS25.
+  Licence: MIT, licences/MIT.txt
+  The texts its maker, or whoever converted it, put beside it: licences/sravaani-1.5/
+  An exact copy of https://huggingface.co/RamanaS25/sravaani-1.5-gguf/blob/5cae75a8747d22c965dea4904f47139318612228/sravaani-1.5-Q4_K_M.gguf
+  SHA-256 ff0fe13cf7dc577101003136dcd08b51a278511ced5fae5bc9aad69a9d21854e
+
+
+koyal-telugu-120m-Q8_0.gguf
+  Koyal Telugu 120M 1.0, for Telugu
+  Koyal Telugu 120M 1.0 by Adalat AI, CC BY 4.0, https://huggingface.co/adalat-ai/koyal-te-120m-1.0
+  Koyal began as MahaDhwani, a Conformer that AI4Bharat trained on 279,000 hours of speech in 22 Indian languages (MIT licence, https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of adalat-ai/koyal-te-120m-1.0 as published by Adalat AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.
+  Made from https://huggingface.co/adalat-ai/koyal-te-120m-1.0/blob/1f301af81e7865326e204c6ad90772b4b50c0c03/koyal-te-120m-1.0.nemo
+  SHA-256 4e7de483cbacfd088f19fe94b2049eeafdc6604bfcde75d3934f9386aa4f30b6
+
+
+pathumma-thai-fastconformer-Q8_0.gguf
+  Pathumma STT FastConformer, Thai, for Thai
+  Pathumma STT Fastconformer RNNT Large (TH) by Wayupuk Sommuang, Siwakorn Kaewwichai, Sakson Bunta and Pattara Tipaksorn, NECTEC, CC BY 4.0, https://huggingface.co/nectec/Pathumma-stt-th-fastconformer-rnnt-large
+  Trained further from stt_en_fastconformer_transducer_large by NVIDIA (CC BY 4.0).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of nectec/Pathumma-stt-th-fastconformer-rnnt-large as published by NECTEC, Thailand, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further.
+  Made from https://huggingface.co/nectec/Pathumma-stt-th-fastconformer-rnnt-large/blob/c9074ec12890932fe8bfe2e0380b52612201a596/pathumma-stt-th-fastconformer-rnnt-large.nemo
+  SHA-256 dea7b785b9ed171c9b5113ab28bda5f906def64f90b350054891d480f661e030
+
+
+thewhisper-large-v3-turbo-Q4_K.gguf
+  TheWhisper large v3 turbo, for Bengali, Bulgarian, Czech, Danish, Filipino, Finnish, French, Hindi, Hungarian, Indonesian, Malay, Polish, Romanian, Russian, Slovak, Slovenian, Turkish, Vietnamese
+  TheWhisper large v3 turbo by TheStage AI, CC BY 4.0, https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo
+  Built on Whisper large v3 turbo by OpenAI (MIT licence).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  Changed for Talkzz: The weights of TheStageAI/thewhisper-large-v3-turbo as published by TheStage AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
+  Made from https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/blob/6990767a4b1c15bd7d3a77ba6953236bc8acdb1d/model.safetensors
+  SHA-256 62d2c88fc5f85e536c8dc59a3856f189af14e98594222a23508c17664ecf2dca
+
+
+parakeet-ultra-Q4_K_M.gguf
+  Parakeet Ultra, for Bosnian, Ukrainian
+  Parakeet Ultra by Moondream, CC BY 4.0, https://huggingface.co/moondream/parakeet-ultra
+  Based on parakeet-tdt-0.6b-v3 by NVIDIA (CC BY 4.0).
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/parakeet-ultra/
+  An exact copy of https://huggingface.co/handy-computer/parakeet-ultra-gguf/blob/a1539be1b849ea7463b88343e5277b373d0c4ea9/parakeet-ultra-Q4_K_M.gguf
+  SHA-256 c69b7a5f9071a7afd8a1818ef7ae542c386c4b01ed0cac380c19a99947646bf9
+
+
+urdu-whisper-turbo-Q5_K_M.gguf
+  Urdu Whisper Turbo, for Urdu
+  Urdu Whisper Turbo by umairmukati, CC BY-SA 4.0, https://huggingface.co/umairmukati/urdu-whisper-turbo
+  Trained further from Whisper large v3 turbo by OpenAI (MIT licence).
+  Licence: CC BY-SA 4.0, licences/CC-BY-SA-4.0.txt
+  An exact copy of https://huggingface.co/umairmukati/urdu-whisper-turbo/blob/ece8c4584a97390e737898af264a4385978d1564/urdu-whisper-turbo-Q5_K_M.gguf
+  SHA-256 5e6ee6044b90209710603d0e97e2b00165282d8f7f7c49e0902ab8c50ea256f5

@@ -1,0 +1,15 @@
+Upelis v1
+Copyright 2026 Datolabs, MB (https://huggingface.co/datolabs)
+
+This model is a fine-tuned derivative of nvidia/nemotron-labs-unified-asr-0.6b
+by NVIDIA Corporation, distributed under the OpenMDW License 1.1.
+
+It was trained on:
+- LIEPA-3 Lithuanian speech corpus (Didysis lietuvių kalbos garsynas) by
+  Vytautas Magnus University, Vilnius University and the Institute of the
+  Lithuanian Language, licensed under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Source:
+  https://clarin-repo.lt/items/0a04648e-ba4e-4e6f-9161-a2d01e8e9fdb/full
+  The transcripts were changed: punctuation and capitalisation were added,
+  and numbers and some brand names were normalised.
+- Mozilla Common Voice 22.0 (Lithuanian and English), released under CC0.

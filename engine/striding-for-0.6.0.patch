@@ -1,0 +1,901 @@
+diff --git a/src/arch/parakeet/encoder.cpp b/src/arch/parakeet/encoder.cpp
+index ba0e625..4fd5c6c 100644
+--- a/src/arch/parakeet/encoder.cpp
++++ b/src/arch/parakeet/encoder.cpp
+@@ -339,7 +339,8 @@ EncoderBuild build_encoder_graph(ggml_context *                     ctx,
+     // CausalConv2D for the pre-encode subsample (left=k-1, right=stride-1).
+     // Inferred from the attention style — only ChunkedLimited is causal.
+     // Independent of the conformer conv-module's conv_context.
+-    policy.causal_pre_encode = (hp.enc_att_context_style == ParakeetHParams::AttContextStyle::ChunkedLimited);
++    policy.causal_pre_encode   = (hp.enc_att_context_style == ParakeetHParams::AttContextStyle::ChunkedLimited);
++    policy.striding_pre_encode = (hp.enc_pre_encode_kind == ParakeetHParams::PreEncodeKind::Striding);
+ 
+     EncoderBuild eb{};
+ 
+@@ -351,13 +352,15 @@ EncoderBuild build_encoder_graph(ggml_context *                     ctx,
+         return eb;
+     }
+ 
+-    // Only subsampling_factor=8 (every published variant) is implemented;
+-    // a different factor would need a build_pre_encode rework.
+-    if (hp.enc_subsampling_factor != 8) {
++    // build_pre_encode implements two pre_encode kinds, each at one factor:
++    // dw_striding at 8x (causal or not) and striding at 4x (non-causal only;
++    // a chunked_limited striding model is rejected). Any other kind or
++    // factor, or causal striding, needs a build_pre_encode rework.
++    const int want_factor = policy.striding_pre_encode ? 4 : 8;
++    if (hp.enc_subsampling_factor != want_factor || (policy.striding_pre_encode && policy.causal_pre_encode)) {
+         log_msg(TRANSCRIBE_LOG_LEVEL_ERROR,
+-                "parakeet encoder: unsupported subsampling_factor=%d "
+-                "(only 8 implemented)",
+-                hp.enc_subsampling_factor);
++                "parakeet encoder: unsupported pre_encode (subsampling_factor=%d, striding=%d, causal=%d)",
++                hp.enc_subsampling_factor, policy.striding_pre_encode ? 1 : 0, policy.causal_pre_encode ? 1 : 0);
+         return eb;
+     }
+     if (hp.fe_num_mels <= 0 || (hp.fe_num_mels % hp.enc_subsampling_factor) != 0) {
+diff --git a/src/arch/parakeet/model.cpp b/src/arch/parakeet/model.cpp
+index 6465575..1d2b3eb 100644
+--- a/src/arch/parakeet/model.cpp
++++ b/src/arch/parakeet/model.cpp
+@@ -837,13 +837,15 @@ static void normalize_transcript_whitespace(std::string & s) {
+ }
+ 
+ // Valid length of each pre_encode stage: [0] = mel frames (n_samples / hop
+-// under kestrel masking), [1..3] = after each stride-2 conv.
++// under kestrel masking), [1..3] = after each stride-2 conv. striding (4x)
++// has two stages; its [3] repeats [2], so [3] is the encoder length either way.
+ static std::array<int, 4> pre_encode_stage_lengths(const ParakeetHParams & hp, int n_samples, int mel_frames) {
+     const bool         causal = (hp.enc_att_context_style == ParakeetHParams::AttContextStyle::ChunkedLimited);
+     std::array<int, 4> len{};
+     len[0] = hp.kestrel_length_masking ? n_samples / hp.fe_hop_length : mel_frames;
+     for (int d = 1; d < 4; ++d) {
+-        len[static_cast<size_t>(d)] = pre_encode_time_out(len[static_cast<size_t>(d - 1)], causal);
++        const int prev              = len[static_cast<size_t>(d - 1)];
++        len[static_cast<size_t>(d)] = d <= hp.pre_encode_stages() ? pre_encode_time_out(prev, causal) : prev;
+     }
+     return len;
+ }
+diff --git a/src/arch/parakeet/weights.cpp b/src/arch/parakeet/weights.cpp
+index 8ebfdea..ad9273b 100644
+--- a/src/arch/parakeet/weights.cpp
++++ b/src/arch/parakeet/weights.cpp
+@@ -67,6 +67,26 @@ transcribe_status read_parakeet_hparams(const gguf_context * gguf, ParakeetHPara
+         st != TRANSCRIBE_OK) {
+         return st;
+     }
++    // pre_encode kind. Optional KV, default "dw_striding" for every GGUF
++    // written before striding support. The encoder checks the kind against
++    // subsampling_factor at graph build.
++    {
++        std::string kind;
++        if (auto st =
++                read_optional_string_kv(gguf, "stt.parakeet.encoder.subsampling", kFamilyTag, "dw_striding", kind);
++            st != TRANSCRIBE_OK) {
++            return st;
++        }
++        if (kind == "dw_striding") {
++            hp.enc_pre_encode_kind = ParakeetHParams::PreEncodeKind::DwStriding;
++        } else if (kind == "striding") {
++            hp.enc_pre_encode_kind = ParakeetHParams::PreEncodeKind::Striding;
++        } else {
++            log_msg(TRANSCRIBE_LOG_LEVEL_ERROR,
++                    "parakeet: unsupported encoder.subsampling \"%s\" (allowed: dw_striding, striding)", kind.c_str());
++            return TRANSCRIBE_ERR_GGUF;
++        }
++    }
+     if (auto st =
+             read_required_u32_kv(gguf, "stt.parakeet.encoder.pos_emb_max_len", kFamilyTag, hp.enc_pos_emb_max_len);
+         st != TRANSCRIBE_OK) {
+@@ -541,11 +561,15 @@ transcribe_status read_parakeet_hparams(const gguf_context * gguf, ParakeetHPara
+     // kestrel's output. The streaming styles keep their trained menus.
+     if (hp.enc_att_context_style == ParakeetHParams::AttContextStyle::Regular && hp.enc_att_context_left < 0 &&
+         hp.enc_att_context_right < 0 && !hp.kestrel_length_masking) {
+-        hp.enc_att_context_left  = kLongformAttContext;
+-        hp.enc_att_context_right = kLongformAttContext;
+-        hp.enc_att_context_size_choices.assign(1, std::make_pair(kLongformAttContext, kLongformAttContext));
++        // 256 frames at 8x subsampling. A 4x encoder (striding, 40 ms frames)
++        // gets 512, so the window still covers 20.5 s exactly.
++        const bool striding      = hp.enc_pre_encode_kind == ParakeetHParams::PreEncodeKind::Striding;
++        const int  longform      = striding ? 2 * kLongformAttContext : kLongformAttContext;
++        hp.enc_att_context_left  = longform;
++        hp.enc_att_context_right = longform;
++        hp.enc_att_context_size_choices.assign(1, std::make_pair(longform, longform));
+         log_msg(TRANSCRIBE_LOG_LEVEL_INFO, "parakeet: full-attention checkpoint; using local attention [%d, %d]",
+-                kLongformAttContext, kLongformAttContext);
++                longform, longform);
+     }
+ #ifdef TRANSCRIBE_ENABLE_VALIDATION_HOOKS
+     // Validation-build sweep knob: TRANSCRIBE_PARAKEET_ATT_CONTEXT="L,R"
+@@ -892,8 +916,9 @@ transcribe_status build_parakeet_weights(ggml_context *          ctx_meta,
+     const int64_t joint_n  = hp.joint_n_classes();  // meaningless for CTC; we read CTC head shape instead
+ 
+     // The flattened "freq" axis into pre_encode.out is
+-    // (subsampling_channels * F'), where F' is the freq dim after three
+-    // k=3 s=2 convs. Padding tracks NeMo's causal_downsampling (inferred
++    // (subsampling_channels * F'), where F' is the freq dim after the
++    // k=3 s=2 convs (three for dw_striding, two for striding: 80→40→20;
++    // 512*20=10240 on koyal-ml-120m-1.0). Padding tracks NeMo's causal_downsampling (inferred
+     // from the attention style — only ChunkedLimited is causal), NOT the
+     // conformer conv_context_size:
+     //   non-causal: symmetric (k-1)/2 both sides. 128→64→32→16; 256*16=4096.
+@@ -905,7 +930,7 @@ transcribe_status build_parakeet_weights(ggml_context *          ctx_meta,
+         // (k-1) + (s-1) = 3 for causal.
+         const int  total_pad = causal ? ((k - 1) + (s - 1)) : ((k - 1) / 2 + (k - 1) / 2);
+         int        dim       = hp.fe_num_mels;
+-        for (int i = 0; i < 3; ++i) {
++        for (int i = 0; i < hp.pre_encode_stages(); ++i) {
+             dim = ((dim + total_pad - k) / s) + 1;
+         }
+         return static_cast<int64_t>(dim);
+@@ -919,14 +944,19 @@ transcribe_status build_parakeet_weights(ggml_context *          ctx_meta,
+     // 1×1 pointwise convs collapse to [1, 1, in, out].
+     GET_CONV(weights.pre_encode.conv0_w, "enc.pre_encode.conv.0.weight", 3, 3, 1, channels);
+     GET_F32(weights.pre_encode.conv0_b, "enc.pre_encode.conv.0.bias", channels);
+-    GET_CONV(weights.pre_encode.conv2_w, "enc.pre_encode.conv.2.weight", 3, 3, 1, channels);
+-    GET_F32(weights.pre_encode.conv2_b, "enc.pre_encode.conv.2.bias", channels);
+-    GET_CONV(weights.pre_encode.conv3_w, "enc.pre_encode.conv.3.weight", 1, 1, channels, channels);
+-    GET_F32(weights.pre_encode.conv3_b, "enc.pre_encode.conv.3.bias", channels);
+-    GET_CONV(weights.pre_encode.conv5_w, "enc.pre_encode.conv.5.weight", 3, 3, 1, channels);
+-    GET_F32(weights.pre_encode.conv5_b, "enc.pre_encode.conv.5.bias", channels);
+-    GET_CONV(weights.pre_encode.conv6_w, "enc.pre_encode.conv.6.weight", 1, 1, channels, channels);
+-    GET_F32(weights.pre_encode.conv6_b, "enc.pre_encode.conv.6.bias", channels);
++    if (hp.enc_pre_encode_kind == ParakeetHParams::PreEncodeKind::Striding) {
++        GET_CONV(weights.pre_encode.conv2_w, "enc.pre_encode.conv.2.weight", 3, 3, channels, channels);
++        GET_F32(weights.pre_encode.conv2_b, "enc.pre_encode.conv.2.bias", channels);
++    } else {
++        GET_CONV(weights.pre_encode.conv2_w, "enc.pre_encode.conv.2.weight", 3, 3, 1, channels);
++        GET_F32(weights.pre_encode.conv2_b, "enc.pre_encode.conv.2.bias", channels);
++        GET_CONV(weights.pre_encode.conv3_w, "enc.pre_encode.conv.3.weight", 1, 1, channels, channels);
++        GET_F32(weights.pre_encode.conv3_b, "enc.pre_encode.conv.3.bias", channels);
++        GET_CONV(weights.pre_encode.conv5_w, "enc.pre_encode.conv.5.weight", 3, 3, 1, channels);
++        GET_F32(weights.pre_encode.conv5_b, "enc.pre_encode.conv.5.bias", channels);
++        GET_CONV(weights.pre_encode.conv6_w, "enc.pre_encode.conv.6.weight", 1, 1, channels, channels);
++        GET_F32(weights.pre_encode.conv6_b, "enc.pre_encode.conv.6.bias", channels);
++    }
+     GET_LIN(weights.pre_encode.out_w, "enc.pre_encode.out.weight", pre_encode_in, d_model);
+     GET_F32(weights.pre_encode.out_b, "enc.pre_encode.out.bias", d_model);
+ 
+diff --git a/src/arch/parakeet/weights.h b/src/arch/parakeet/weights.h
+index 7334552..9bbb1c2 100644
+--- a/src/arch/parakeet/weights.h
++++ b/src/arch/parakeet/weights.h
+@@ -92,6 +92,17 @@ struct ParakeetHParams {
+     int32_t enc_att_context_left     = -1;
+     int32_t enc_att_context_right    = -1;
+ 
++    // pre_encode kind (stt.parakeet.encoder.subsampling string KV; absent =
++    // dw_striding). The encoder checks each kind's factor at graph build:
++    //   DwStriding — FastConformer: conv0 + 2 depthwise-separable pairs, 8x.
++    //   Striding   — classic Conformer: conv0 + one full conv (conv2), 4x
++    //     (koyal-*-120m-1.0).
++    enum class PreEncodeKind { DwStriding, Striding };
++    PreEncodeKind enc_pre_encode_kind = PreEncodeKind::DwStriding;
++
++    // Number of stride-2 conv stages in pre_encode (3 or 2).
++    int pre_encode_stages() const { return enc_pre_encode_kind == PreEncodeKind::Striding ? 2 : 3; }
++
+     // Multi-lookahead training menu for cache-aware streaming models. A
+     // flat GGUF int32 array [L0,R0,L1,R1,...]; index 0 is the default
+     // (max-context) setting and always equals (enc_att_context_left,
+@@ -281,9 +292,11 @@ struct ParakeetPreEncode {
+     // dw_striding subsampling: 1 standard conv + 2 depthwise-separable
+     // conv pairs = 8x time downsampling. Indices follow NeMo's
+     // torch.nn.Sequential (1 and 4 are activation modules, skipped).
++    // striding subsampling (PreEncodeKind::Striding): conv0 and conv2 only,
++    // both full convs (conv2 in=channels); conv3/5/6 stay null.
+     ggml_tensor * conv0_w = nullptr;  // [out=channels,        in=1,        kh=3, kw=3]
+     ggml_tensor * conv0_b = nullptr;  // [channels]
+-    ggml_tensor * conv2_w = nullptr;  // [out=channels,        in=1 (dw),   kh=3, kw=3]
++    ggml_tensor * conv2_w = nullptr;  // [out=channels,        in=1 (dw) or channels (striding), kh=3, kw=3]
+     ggml_tensor * conv2_b = nullptr;  // [channels]
+     ggml_tensor * conv3_w = nullptr;  // [out=channels,        in=channels, kh=1, kw=1]
+     ggml_tensor * conv3_b = nullptr;  // [channels]
+diff --git a/src/conformer/conformer.cpp b/src/conformer/conformer.cpp
+index c4a3e1a..531d6d4 100644
+--- a/src/conformer/conformer.cpp
++++ b/src/conformer/conformer.cpp
+@@ -1151,6 +1151,61 @@ ggml_tensor * name_prefixed(ggml_tensor * t, const char * prefix, const char * s
+     return t;
+ }
+ 
++// Final pre_encode step shared by both subsampling kinds: flatten the conv
++// stack's [F', T_enc, C, B] output into [F'*C, T_enc, B] and project it to
++// d_model. Returns nullptr on a pre_encode_in / out_w shape mismatch.
++ggml_tensor * pre_encode_flatten_project(ggml_context *        ctx,
++                                         ggml_tensor *         x,
++                                         const PreEncodeView & pe,
++                                         const char *          name_prefix,
++                                         const char *          error_tag) {
++    // At this point ne = [F', T_enc, channels, B] (dw_striding: F'=16,
++    // channels=256, T_enc = floor(T_mel / 8)). Flatten (F', C) into one
++    // feature axis matching pre_encode_in = channels * F'.
++    // The reference uses flat index = c*F' + f' (C slow, F' fast), which in
++    // ggml ne is: permute F' to axis 0, C to axis 1, then collapse 0 and 1:
++    //   permute (0, 2, 1, 3): [F', T, C, 1] -> [F', C, T, 1]
++    //   ggml_cont; reshape -> [F'*C, T] = [pre_encode_in, T_enc]
++    const int64_t F_prime       = x->ne[0];
++    const int64_t T_enc         = x->ne[1];
++    const int64_t C             = x->ne[2];
++    // Utterance batch rides the conv "N" axis (ne[3]) through the stem; the
++    // flatten + linear below land it on ne[2] == B for the conformer blocks.
++    const int64_t B             = x->ne[3];
++    const int64_t pre_encode_in = F_prime * C;
++
++    // Sanity check: the linear layer expects exactly pre_encode_in features.
++    if (pe.out_w != nullptr && pre_encode_in != pe.out_w->ne[0]) {
++        log_msg(TRANSCRIBE_LOG_LEVEL_ERROR,
++                "%s encoder: pre_encode_in mismatch: "
++                "F'*C=%lld but out_w expects %lld",
++                error_tag != nullptr ? error_tag : "conformer", static_cast<long long>(pre_encode_in),
++                static_cast<long long>(pe.out_w->ne[0]));
++        return nullptr;
++    }
++
++    x = ggml_permute(ctx, x, /*axis0=*/0, /*axis1=*/2,
++                     /*axis2=*/1, /*axis3=*/3);
++    x = name_prefixed(x, name_prefix, "permuted");
++    x = ggml_cont(ctx, x);
++    x = name_prefixed(x, name_prefix, "flat_pre");
++    // [F', C, T_enc, B] -> [F'*C, T_enc, B]. B at ne[2] after the collapse.
++    x = ggml_reshape_3d(ctx, x, pre_encode_in, T_enc, B);
++    x = name_prefixed(x, name_prefix, "flat");
++
++    // Linear projection to d_model (out_w ne=[pre_encode_in, d_model]).
++    x = ggml_mul_mat(ctx, pe.out_w, x);
++    x = name_prefixed(x, name_prefix, "linear");
++
++    // Add bias [d_model], broadcast to [d_model, T_enc, 1, 1].
++    if (pe.out_b != nullptr) {
++        const int64_t d_model = pe.out_b->ne[0];
++        ggml_tensor * bias_4d = ggml_reshape_4d(ctx, pe.out_b, d_model, 1, 1, 1);
++        x                     = ggml_add(ctx, x, bias_4d);
++    }
++    return name_prefixed(x, name_prefix, "out");
++}
++
+ }  // namespace
+ 
+ // Pre-encode subsampling stack. Op order matches NeMo's
+@@ -1163,6 +1218,12 @@ ggml_tensor * name_prefixed(ggml_tensor * t, const char * prefix, const char * s
+ //   feature axis matching `pre_encode_in = channels * (n_mels / 8)`
+ //   linear (out_w, out_b) -> [d_model, T_enc, 1, 1]
+ //
++// With policy.striding_pre_encode (NeMo `striding`, classic Conformer) the
++// stack after conv0 is one full conv instead of the two separable pairs:
++//
++//   conv2 (standard, C->C, k=3 s=2 p=1)  -> bias -> ReLU
++//   flatten (pre_encode_in = channels * (n_mels / 4)) -> linear
++//
+ // Each conv's fused bias is an explicit ggml_add (no-op when null). The 2-D
+ // depthwise convs (conv2, conv5) honor policy.direct_dw_in_pre_encode.
+ ggml_tensor * build_pre_encode(ggml_context *        ctx,
+@@ -1261,6 +1322,22 @@ ggml_tensor * build_pre_encode(ggml_context *        ctx,
+     x = apply_valid_mask(x, valid_masks ? &valid_masks->mask_s1 : nullptr, "pre_encode.valid_mask.s1");
+     x = zero_causal_tail(x);
+ 
++    if (policy.striding_pre_encode) {
++        // conv2 (standard 2D conv: channels -> channels, k=3 s=2). Direct
++        // conv, as conv0: im2col would materialize C*9 values per output
++        // position. Offline only (the caller rejects causal pre_encode).
++        x = ggml_conv_2d_direct(ctx, pe.conv2_w, x,
++                                /*s0=*/2, /*s1=*/2,
++                                /*p0=*/pe_p_op, /*p1=*/pe_p_op,
++                                /*d0=*/1, /*d1=*/1);
++        x = add_conv_bias(ctx, x, pe.conv2_b);
++        x = name_prefixed(x, name_prefix, "conv2");
++        x = ggml_relu(ctx, x);
++        x = name_prefixed(x, name_prefix, "relu2");
++        x = apply_valid_mask(x, valid_masks ? &valid_masks->mask_s2 : nullptr, "pre_encode.valid_mask.s2");
++        return pre_encode_flatten_project(ctx, x, pe, name_prefix, error_tag);
++    }
++
+     // conv2 (depthwise: channels -> channels, groups=channels, k=3 s=2).
+     // im2col path (conv_2d_dw_f32) when direct_dw_in_pre_encode is false.
+     if (policy.direct_dw_in_pre_encode) {
+@@ -1343,53 +1420,7 @@ ggml_tensor * build_pre_encode(ggml_context *        ctx,
+         }
+     }
+ 
+-    // At this point ne = [F'=16, T_enc, channels=256, 1] where
+-    // T_enc = floor(T_mel / 8). Flatten (F', C) into one feature axis
+-    // matching pre_encode_in = channels * (n_mels / subsampling_factor).
+-    // The reference uses flat index = c*F' + f' (C slow, F' fast), which in
+-    // ggml ne is: permute F' to axis 0, C to axis 1, then collapse 0 and 1:
+-    //   permute (0, 2, 1, 3): [F', T, C, 1] -> [F', C, T, 1]
+-    //   ggml_cont; reshape -> [F'*C, T] = [pre_encode_in, T_enc]
+-    const int64_t F_prime       = x->ne[0];
+-    const int64_t T_enc         = x->ne[1];
+-    const int64_t C             = x->ne[2];
+-    // Utterance batch rides the conv "N" axis (ne[3]) through the stem; the
+-    // flatten + linear below land it on ne[2] == B for the conformer blocks.
+-    const int64_t B             = x->ne[3];
+-    const int64_t pre_encode_in = F_prime * C;
+-
+-    // Sanity check: the linear layer expects exactly pre_encode_in features.
+-    if (pe.out_w != nullptr && pre_encode_in != pe.out_w->ne[0]) {
+-        log_msg(TRANSCRIBE_LOG_LEVEL_ERROR,
+-                "%s encoder: pre_encode_in mismatch: "
+-                "F'*C=%lld but out_w expects %lld",
+-                error_tag != nullptr ? error_tag : "conformer", static_cast<long long>(pre_encode_in),
+-                static_cast<long long>(pe.out_w->ne[0]));
+-        return nullptr;
+-    }
+-
+-    x = ggml_permute(ctx, x, /*axis0=*/0, /*axis1=*/2,
+-                     /*axis2=*/1, /*axis3=*/3);
+-    x = name_prefixed(x, name_prefix, "permuted");
+-    x = ggml_cont(ctx, x);
+-    x = name_prefixed(x, name_prefix, "flat_pre");
+-    // [F', C, T_enc, B] -> [F'*C, T_enc, B]. B at ne[2] after the collapse.
+-    x = ggml_reshape_3d(ctx, x, pre_encode_in, T_enc, B);
+-    x = name_prefixed(x, name_prefix, "flat");
+-
+-    // Linear projection to d_model (out_w ne=[pre_encode_in, d_model]).
+-    x = ggml_mul_mat(ctx, pe.out_w, x);
+-    x = name_prefixed(x, name_prefix, "linear");
+-
+-    // Add bias [d_model], broadcast to [d_model, T_enc, 1, 1].
+-    if (pe.out_b != nullptr) {
+-        const int64_t d_model = pe.out_b->ne[0];
+-        ggml_tensor * bias_4d = ggml_reshape_4d(ctx, pe.out_b, d_model, 1, 1, 1);
+-        x                     = ggml_add(ctx, x, bias_4d);
+-    }
+-    x = name_prefixed(x, name_prefix, "out");
+-
+-    return x;
++    return pre_encode_flatten_project(ctx, x, pe, name_prefix, error_tag);
+ }
+ 
+ }  // namespace transcribe::conformer
+diff --git a/src/conformer/conformer.h b/src/conformer/conformer.h
+index 7454163..a1dfea7 100644
+--- a/src/conformer/conformer.h
++++ b/src/conformer/conformer.h
+@@ -129,6 +129,11 @@ struct ConvPolicy {
+     // Run the pre_encode pointwise convs (conv3, conv6) via conv_2d_f32.
+     // Other variants were validated on the F16 im2col and keep it.
+     bool pre_encode_f32_pointwise = false;
++
++    // NeMo `striding` subsampling (classic Conformer, 4x): conv0 then one
++    // full k=3 s=2 conv (conv2, C->C); conv3/5/6 are unused. Offline only.
++    // false = DwStridingSubsampling (8x).
++    bool striding_pre_encode = false;
+ };
+ 
+ // Resolve a conv-dispatch toggle from its env overrides. The DIRECT var forces
+@@ -464,7 +469,8 @@ struct PreEncodeValidMasks {
+     ggml_tensor * mask_s3_extent = nullptr;
+ };
+ 
+-// DwStridingSubsampling pre_encode stack. Returns the final
++// DwStridingSubsampling pre_encode stack (or StridingSubsampling with
++// policy.striding_pre_encode; then mask_s3 stays null). Returns the final
+ // [d_model, T_enc, 1, 1] tensor or nullptr on a shape-sanity failure.
+ // `name_prefix` (if non-null) names every intermediate "<prefix>.conv0"
+ // etc. Uses pe.out_w->ne[0] as a d_model sanity check; `error_tag` names the
+diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
+index 49dd214..780409c 100644
+--- a/tests/CMakeLists.txt
++++ b/tests/CMakeLists.txt
+@@ -400,6 +400,25 @@ transcribe_apply_warnings(transcribe_conformer_pw_layout_unit)
+ add_test(NAME transcribe_conformer_pw_layout_unit
+     COMMAND transcribe_conformer_pw_layout_unit)
+ 
++# -----------------------------------------------------------------------------
++# build_pre_encode() with the striding stack (classic Conformer, 4x)
++# -----------------------------------------------------------------------------
++#
++# One utterance and a padded batch against plain loops over the same weights.
++
++add_executable(transcribe_conformer_striding_unit
++    conformer_striding_unit.cpp)
++
++target_link_libraries(transcribe_conformer_striding_unit PRIVATE transcribe ggml)
++
++target_include_directories(transcribe_conformer_striding_unit PRIVATE
++    ${CMAKE_SOURCE_DIR}/src)
++
++transcribe_apply_warnings(transcribe_conformer_striding_unit)
++
++add_test(NAME transcribe_conformer_striding_unit
++    COMMAND transcribe_conformer_striding_unit)
++
+ # -----------------------------------------------------------------------------
+ # transcribe-quantize policy: F32-only lookup tables stay F32 in every preset
+ # -----------------------------------------------------------------------------
+@@ -629,6 +648,8 @@ set(TRANSCRIBE_FIXTURE_FILES
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/tokenizer_minimal_streaming_cache_aware.gguf
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/tokenizer_minimal_streaming_buffered.gguf
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/tokenizer_minimal_prompt_buffered.gguf
++    ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/tokenizer_minimal_striding.gguf
++    ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/tokenizer_minimal_bad_subsampling.gguf
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/arch_cohere_minimal.gguf
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/arch_cohere_v2_minimal.gguf
+     ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/arch_granite5_ctc_minimal.gguf
+@@ -838,6 +859,19 @@ if(TRANSCRIBE_UV)
+     add_test(NAME transcribe_parakeet_unified_gate_unit
+         COMMAND transcribe_parakeet_unified_gate_unit)
+ 
++    # stt.parakeet.encoder.subsampling: striding, absent (dw_striding) and an
++    # unknown kind. Reads internal hparams, so it includes src/.
++    add_executable(transcribe_parakeet_striding_load_unit
++        parakeet_striding_load_unit.cpp)
++    target_link_libraries(transcribe_parakeet_striding_load_unit PRIVATE transcribe ggml)
++    target_include_directories(transcribe_parakeet_striding_load_unit PRIVATE ${CMAKE_SOURCE_DIR}/src)
++    target_compile_definitions(transcribe_parakeet_striding_load_unit PRIVATE
++        "TRANSCRIBE_TEST_FIXTURES_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/fixtures\"")
++    transcribe_apply_warnings(transcribe_parakeet_striding_load_unit)
++    add_dependencies(transcribe_parakeet_striding_load_unit fixtures)
++    add_test(NAME transcribe_parakeet_striding_load_unit
++        COMMAND transcribe_parakeet_striding_load_unit)
++
+     # -------------------------------------------------------------------------
+     # Parakeet streaming extension sentinel-reject regression
+     # -------------------------------------------------------------------------
+diff --git a/tests/conformer_striding_unit.cpp b/tests/conformer_striding_unit.cpp
+new file mode 100644
+index 0000000..76e47f8
+--- /dev/null
++++ b/tests/conformer_striding_unit.cpp
+@@ -0,0 +1,265 @@
++// conformer_striding_unit.cpp - build_pre_encode() with the striding stack.
++//
++// NeMo's `striding` subsampling (classic Conformer, 4x) is conv0, one more
++// full 3x3 stride-2 conv (channels -> channels) and the projection. Runs on
++// the CPU backend against plain loops over the same weights:
++//
++//   - one utterance with an odd number of frames.
++//   - a padded batch of two lengths with valid masks: each row matches that
++//     utterance on its own.
++//   - a projection of the wrong width is refused.
++
++#include "conformer/conformer.h"
++#include "ggml-backend.h"
++#include "ggml.h"
++
++#include <cmath>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <vector>
++
++namespace {
++
++int g_failures = 0;
++
++#define CHECK(cond)                                                              \
++    do {                                                                         \
++        if (!(cond)) {                                                           \
++            std::fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); \
++            ++g_failures;                                                        \
++        }                                                                        \
++    } while (0)
++
++#define REQUIRE(cond)                                                                  \
++    do {                                                                               \
++        if (!(cond)) {                                                                 \
++            std::fprintf(stderr, "SETUP FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); \
++            return EXIT_FAILURE;                                                       \
++        }                                                                              \
++    } while (0)
++
++constexpr int kMels     = 16;
++constexpr int kChannels = 4;
++constexpr int kDModel   = 5;
++constexpr int kLong     = 13;
++constexpr int kShort    = 9;  // 5 frames after conv0, so conv2 reads one frame past them
++
++int half(int n) {
++    return (n + 1) / 2;  // k=3, s=2, p=1
++}
++
++std::vector<float> wave(size_t n, float scale, float phase) {
++    std::vector<float> v(n);
++    for (size_t i = 0; i < n; ++i) {
++        v[i] = scale * std::sin(0.37f * static_cast<float>(i) + phase);
++    }
++    return v;
++}
++
++struct Weights {
++    std::vector<float> conv0_w, conv0_b, conv2_w, conv2_b, out_w, out_b;
++};
++
++// 3x3 stride-2 conv with zero padding, bias and ReLU. x is [in][time][freq].
++std::vector<float> conv_relu(const std::vector<float> & x,
++                             int                        in,
++                             int                        frames,
++                             int                        freqs,
++                             const std::vector<float> & w,
++                             const std::vector<float> & b) {
++    const int          t_out = half(frames);
++    const int          f_out = half(freqs);
++    std::vector<float> y(static_cast<size_t>(kChannels * t_out * f_out));
++    for (int o = 0; o < kChannels; ++o) {
++        for (int t = 0; t < t_out; ++t) {
++            for (int f = 0; f < f_out; ++f) {
++                float sum = b[static_cast<size_t>(o)];
++                for (int i = 0; i < in; ++i) {
++                    for (int kt = 0; kt < 3; ++kt) {
++                        for (int kf = 0; kf < 3; ++kf) {
++                            const int st = 2 * t - 1 + kt;
++                            const int sf = 2 * f - 1 + kf;
++                            if (st >= 0 && st < frames && sf >= 0 && sf < freqs) {
++                                sum += w[static_cast<size_t>(kf + 3 * (kt + 3 * (i + in * o)))] *
++                                       x[static_cast<size_t>(sf + freqs * (st + frames * i))];
++                            }
++                        }
++                    }
++                }
++                y[static_cast<size_t>(f + f_out * (t + t_out * o))] = std::fmax(sum, 0.0f);
++            }
++        }
++    }
++    return y;
++}
++
++// The whole stack for one utterance. mel is [mel][frame]; returns [frame][d_model].
++std::vector<float> reference(const std::vector<float> & mel, int frames, const Weights & w) {
++    std::vector<float> x(static_cast<size_t>(frames * kMels));
++    for (int t = 0; t < frames; ++t) {
++        for (int f = 0; f < kMels; ++f) {
++            x[static_cast<size_t>(f + kMels * t)] = mel[static_cast<size_t>(t + frames * f)];
++        }
++    }
++    x                      = conv_relu(x, 1, frames, kMels, w.conv0_w, w.conv0_b);
++    x                      = conv_relu(x, kChannels, half(frames), half(kMels), w.conv2_w, w.conv2_b);
++    const int          t_e = half(half(frames));
++    const int          f_e = half(half(kMels));
++    std::vector<float> y(static_cast<size_t>(t_e * kDModel));
++    for (int t = 0; t < t_e; ++t) {
++        for (int d = 0; d < kDModel; ++d) {
++            float sum = w.out_b[static_cast<size_t>(d)];
++            for (int c = 0; c < kChannels; ++c) {
++                for (int f = 0; f < f_e; ++f) {
++                    sum += w.out_w[static_cast<size_t>(c * f_e + f + kChannels * f_e * d)] *
++                           x[static_cast<size_t>(f + f_e * (t + t_e * c))];
++                }
++            }
++            y[static_cast<size_t>(d + kDModel * t)] = sum;
++        }
++    }
++    return y;
++}
++
++void set(ggml_tensor * t, const std::vector<float> & v) {
++    ggml_backend_tensor_set(t, v.data(), 0, v.size() * sizeof(float));
++}
++
++std::vector<float> read(ggml_tensor * t) {
++    std::vector<float> v(static_cast<size_t>(ggml_nelements(t)));
++    ggml_backend_tensor_get(t, v.data(), 0, v.size() * sizeof(float));
++    return v;
++}
++
++double furthest(const std::vector<float> & want, const float * got) {
++    double worst = 0.0;
++    for (size_t i = 0; i < want.size(); ++i) {
++        worst = std::fmax(worst, std::fabs(static_cast<double>(want[i]) - got[i]));
++    }
++    return worst;
++}
++
++}  // namespace
++
++int main() {
++    using namespace transcribe::conformer;
++
++    ggml_backend_t backend = ggml_backend_init_by_type(GGML_BACKEND_DEVICE_TYPE_CPU, nullptr);
++    if (backend == nullptr) {
++        std::fprintf(stderr, "SKIP: could not init CPU backend\n");
++        return 77;
++    }
++
++    ggml_init_params init_params{};
++    init_params.mem_size = 4 * 1024 * 1024;
++    init_params.no_alloc = true;
++    ggml_context * ctx   = ggml_init(init_params);
++    REQUIRE(ctx != nullptr);
++
++    const int pre_in = kChannels * half(half(kMels));
++
++    PreEncodeView pe{};
++    pe.conv0_w = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, 3, 3, 1, kChannels);
++    pe.conv0_b = ggml_new_tensor_1d(ctx, GGML_TYPE_F32, kChannels);
++    pe.conv2_w = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, 3, 3, kChannels, kChannels);
++    pe.conv2_b = ggml_new_tensor_1d(ctx, GGML_TYPE_F32, kChannels);
++    pe.out_w   = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, pre_in, kDModel);
++    pe.out_b   = ggml_new_tensor_1d(ctx, GGML_TYPE_F32, kDModel);
++
++    ggml_tensor * mel_one  = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, kLong, kMels, 1, 1);
++    ggml_tensor * mel_both = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, kLong, kMels, 1, 2);
++
++    // conv0 takes the direct path too: ggml_conv_2d's im2col rounds to F16.
++    ConvPolicy policy{};
++    policy.striding_pre_encode        = true;
++    policy.direct_conv0_in_pre_encode = true;
++
++    PreEncodeValidMasks masks{};
++    ggml_tensor *       one  = build_pre_encode(ctx, pe, mel_one, policy, nullptr, "test");
++    ggml_tensor *       both = build_pre_encode(ctx, pe, mel_both, policy, nullptr, "test", &masks);
++    REQUIRE(one != nullptr && both != nullptr);
++    REQUIRE(masks.mask_s1 != nullptr && masks.mask_s2 != nullptr);
++    CHECK(masks.mask_s3 == nullptr);
++
++    PreEncodeView narrow = pe;
++    narrow.out_w         = ggml_new_tensor_2d(ctx, GGML_TYPE_F32, pre_in / 2, kDModel);
++    CHECK(build_pre_encode(ctx, narrow, mel_one, policy, nullptr, "test") == nullptr);
++
++    const int t_long  = half(half(kLong));
++    const int t_short = half(half(kShort));
++    CHECK(one->ne[0] == kDModel && one->ne[1] == t_long && one->ne[2] == 1);
++    CHECK(both->ne[0] == kDModel && both->ne[1] == t_long && both->ne[2] == 2);
++
++    ggml_cgraph * graph = ggml_new_graph(ctx);
++    ggml_build_forward_expand(graph, one);
++    ggml_build_forward_expand(graph, both);
++    ggml_backend_buffer_t buffer = ggml_backend_alloc_ctx_tensors(ctx, backend);
++    REQUIRE(buffer != nullptr);
++
++    Weights w;
++    w.conv0_w = wave(9 * kChannels, 0.5f, 0.7f);
++    w.conv0_b = wave(kChannels, 0.3f, 1.3f);
++    w.conv2_w = wave(9 * kChannels * kChannels, 0.4f, 1.9f);
++    w.conv2_b = wave(kChannels, 0.3f, 0.2f);
++    w.out_w   = wave(static_cast<size_t>(pre_in * kDModel), 0.6f, 2.3f);
++    w.out_b   = wave(kDModel, 0.2f, 0.4f);
++    set(pe.conv0_w, w.conv0_w);
++    set(pe.conv0_b, w.conv0_b);
++    set(pe.conv2_w, w.conv2_w);
++    set(pe.conv2_b, w.conv2_b);
++    set(pe.out_w, w.out_w);
++    set(pe.out_b, w.out_b);
++
++    // The short utterance lies in the second row, zeros after its last frame.
++    const std::vector<float> long_mel  = wave(static_cast<size_t>(kLong * kMels), 1.0f, 0.1f);
++    const std::vector<float> short_mel = wave(static_cast<size_t>(kShort * kMels), 1.0f, 2.1f);
++    std::vector<float>       padded(static_cast<size_t>(2 * kLong * kMels), 0.0f);
++    for (int f = 0; f < kMels; ++f) {
++        for (int t = 0; t < kLong; ++t) {
++            padded[static_cast<size_t>(t + kLong * f)] = long_mel[static_cast<size_t>(t + kLong * f)];
++        }
++        for (int t = 0; t < kShort; ++t) {
++            padded[static_cast<size_t>(t + kLong * (f + kMels))] = short_mel[static_cast<size_t>(t + kShort * f)];
++        }
++    }
++    set(mel_one, long_mel);
++    set(mel_both, padded);
++
++    const auto valid = [](int frames_long, int frames_short) {
++        std::vector<float> m(static_cast<size_t>(2 * frames_long), 1.0f);
++        for (int t = frames_short; t < frames_long; ++t) {
++            m[static_cast<size_t>(frames_long + t)] = 0.0f;
++        }
++        return m;
++    };
++    set(masks.mask_s1, valid(half(kLong), half(kShort)));
++    set(masks.mask_s2, valid(t_long, t_short));
++
++    CHECK(ggml_backend_graph_compute(backend, graph) == GGML_STATUS_SUCCESS);
++
++    const std::vector<float> want_long  = reference(long_mel, kLong, w);
++    const std::vector<float> want_short = reference(short_mel, kShort, w);
++    const std::vector<float> got_one    = read(one);
++    const std::vector<float> got_both   = read(both);
++    double                   size       = 0.0;
++    for (float v : want_long) {
++        size = std::fmax(size, std::fabs(static_cast<double>(v)));
++    }
++    CHECK(size > 0.5);
++    CHECK(want_long.size() == got_one.size() && 2 * want_long.size() == got_both.size());
++    if (g_failures == 0) {
++        CHECK(furthest(want_long, got_one.data()) < 1e-4);
++        CHECK(furthest(want_long, got_both.data()) < 1e-4);
++        CHECK(furthest(want_short, got_both.data() + want_long.size()) < 1e-4);
++    }
++
++    ggml_backend_buffer_free(buffer);
++    ggml_free(ctx);
++    ggml_backend_free(backend);
++
++    if (g_failures > 0) {
++        std::fprintf(stderr, "\n%d assertion(s) FAILED\n", g_failures);
++    }
++    return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
++}
+diff --git a/tests/fixtures/make_gguf_fixtures.py b/tests/fixtures/make_gguf_fixtures.py
+index 37fb72f..5bf0d4f 100644
+--- a/tests/fixtures/make_gguf_fixtures.py
++++ b/tests/fixtures/make_gguf_fixtures.py
+@@ -482,10 +482,10 @@ PARAKEET_HP = {
+ }
+ 
+ 
+-def _parakeet_hparams_kv() -> list[bytes]:
++def _parakeet_hparams_kv(**overrides) -> list[bytes]:
+     """KV blobs for the stt.parakeet.* / stt.frontend.* hparams the
+     loader's read_parakeet_hparams() requires."""
+-    hp = PARAKEET_HP
++    hp = {**PARAKEET_HP, **overrides}
+     return [
+         _pack_kv_uint32("stt.parakeet.encoder.n_layers",             hp["enc_n_layers"]),
+         _pack_kv_uint32("stt.parakeet.encoder.d_model",              hp["enc_d_model"]),
+@@ -521,7 +521,7 @@ def _parakeet_hparams_kv() -> list[bytes]:
+ # Index list of (name, ne) pairs in the canonical order. The C++
+ # parakeet_smoke test relies on the index of a few specific tensors so
+ # it can assert exact first-element values via _f32_seq above.
+-def _parakeet_pre_encode_F_prime(n_mels: int, causal: bool = False) -> int:
++def _parakeet_pre_encode_F_prime(n_mels: int, causal: bool = False, stages: int = 3) -> int:
+     """Mirror of src/arch/parakeet/weights.cpp's pre_encode_F_prime
+     lambda. The pre-encode subsampling stack is three stride-2 / k=3
+     convs; the loader traces them on the configured padding so the
+@@ -532,6 +532,7 @@ def _parakeet_pre_encode_F_prime(n_mels: int, causal: bool = False) -> int:
+     pad = (k-1)/2 + (k-1)/2 = 2 for k=3.
+     causal=True: ChunkedLimited (cache-aware, nemotron) branch.
+     Total per-axis pad = (k-1) + (s-1) = 3 for k=3, s=2.
++    stages=2: striding (classic Conformer), which has two stride-2 convs.
+ 
+     For real parakeet sizes (n_mels=128) the offline trace produces
+     F' = 16, matching the old `n_mels // subs` shortcut. For toy
+@@ -543,12 +544,13 @@ def _parakeet_pre_encode_F_prime(n_mels: int, causal: bool = False) -> int:
+     s = 2
+     total_pad = ((k - 1) + (s - 1)) if causal else ((k - 1) // 2 + (k - 1) // 2)
+     dim = n_mels
+-    for _ in range(3):
++    for _ in range(stages):
+         dim = ((dim + total_pad - k) // s) + 1
+     return dim
+ 
+ 
+-def _parakeet_tensor_descriptors(causal_pre_encode: bool = False) -> list[tuple[str, list[int]]]:
++def _parakeet_tensor_descriptors(causal_pre_encode: bool = False,
++                                 striding: bool = False) -> list[tuple[str, list[int]]]:
+     hp = PARAKEET_HP
+     d_model      = hp["enc_d_model"]
+     d_ff         = hp["enc_d_ff"]
+@@ -558,7 +560,7 @@ def _parakeet_tensor_descriptors(causal_pre_encode: bool = False) -> list[tuple[
+     channels     = hp["enc_subsampling_channels"]
+     n_mels       = hp["fe_num_mels"]
+     subs         = hp["enc_subsampling_factor"]
+-    pre_in       = channels * _parakeet_pre_encode_F_prime(n_mels, causal_pre_encode)
++    pre_in       = channels * _parakeet_pre_encode_F_prime(n_mels, causal_pre_encode, 2 if striding else 3)
+     n_layers     = hp["enc_n_layers"]
+     pred_h       = hp["pred_hidden"]
+     pred_v       = hp["pred_vocab"]
+@@ -584,6 +586,10 @@ def _parakeet_tensor_descriptors(causal_pre_encode: bool = False) -> list[tuple[
+         ("enc.pre_encode.out.weight",    [pre_in, d_model]),
+         ("enc.pre_encode.out.bias",      [d_model]),
+     ]
++    if striding:
++        # conv0 and one full conv; the separable pairs do not exist.
++        out[2] = ("enc.pre_encode.conv.2.weight", [3, 3, channels, channels])
++        del out[4:10]
+ 
+     # ----- encoder blocks -----
+     for i in range(n_layers):
+@@ -644,8 +650,8 @@ def _parakeet_tensor_descriptors(causal_pre_encode: bool = False) -> list[tuple[
+     return out
+ 
+ 
+-def _parakeet_tensors(causal_pre_encode: bool = False) -> list[Tensor]:
+-    descriptors = _parakeet_tensor_descriptors(causal_pre_encode=causal_pre_encode)
++def _parakeet_tensors(causal_pre_encode: bool = False, striding: bool = False) -> list[Tensor]:
++    descriptors = _parakeet_tensor_descriptors(causal_pre_encode=causal_pre_encode, striding=striding)
+     tensors: list[Tensor] = []
+     for idx, (name, ne) in enumerate(descriptors):
+         n_elem = 1
+@@ -2750,6 +2756,25 @@ def emit_fixtures(out_dir: Path) -> None:
+         ),
+     )
+ 
++    # Classic Conformer pre_encode (NeMo `striding`, 4x): two full convs.
++    # The second file names a kind the loader does not know.
++    for name, kind in (("tokenizer_minimal_striding", "striding"),
++                       ("tokenizer_minimal_bad_subsampling", "vggnet")):
++        _write(
++            out_dir / f"{name}.gguf",
++            _build_full_gguf(
++                GGUF_MAGIC,
++                [
++                    _pack_kv_string("general.architecture", "parakeet"),
++                    _pack_kv_string("stt.variant", "conformer-striding-toy"),
++                    _pack_kv_string("stt.parakeet.encoder.subsampling", kind),
++                    *tokenizer_kv,
++                    *_parakeet_hparams_kv(enc_subsampling_factor=4),
++                ],
++                _parakeet_tensors(striding=True),
++            ),
++        )
++
+     # Chunked-attention buffered streaming variant (ChunkedLimitedWithRc,
+     # parakeet-unified-style). Adds the three context menus so the
+     # parakeet stream_begin hook routes into the buffered path and
+diff --git a/tests/parakeet_striding_load_unit.cpp b/tests/parakeet_striding_load_unit.cpp
+new file mode 100644
+index 0000000..900f6ce
+--- /dev/null
++++ b/tests/parakeet_striding_load_unit.cpp
+@@ -0,0 +1,82 @@
++// parakeet_striding_load_unit.cpp - stt.parakeet.encoder.subsampling on toy
++// fixtures.
++//
++//   - "striding" loads with two stride-2 stages and conv2 as a full conv, and
++//     its long-audio window covers as much audio as the one at 8x.
++//   - a GGUF without the key stays dw_striding with the [256, 256] window.
++//   - an unknown kind is refused.
++
++#include "arch/parakeet/parakeet.h"
++#include "arch/parakeet/weights.h"
++#include "transcribe-model.h"
++#include "transcribe.h"
++
++#include <cstdio>
++#include <cstdlib>
++#include <string>
++
++#ifndef TRANSCRIBE_TEST_FIXTURES_DIR
++#    error "TRANSCRIBE_TEST_FIXTURES_DIR must be defined by the build system"
++#endif
++
++namespace {
++
++int g_failures = 0;
++
++#define CHECK(cond)                                                              \
++    do {                                                                         \
++        if (!(cond)) {                                                           \
++            std::fprintf(stderr, "FAIL %s:%d: %s\n", __FILE__, __LINE__, #cond); \
++            ++g_failures;                                                        \
++        }                                                                        \
++    } while (0)
++
++transcribe_status load(const char * name, transcribe_model ** model) {
++    const std::string            path = std::string(TRANSCRIBE_TEST_FIXTURES_DIR) + "/" + name;
++    transcribe_model_load_params mp;
++    transcribe_model_load_params_init(&mp);
++    mp.backend = TRANSCRIBE_BACKEND_CPU;
++    return transcribe_model_load_file(path.c_str(), &mp, model);
++}
++
++}  // namespace
++
++int main() {
++    using transcribe::parakeet::kLongformAttContext;
++    using transcribe::parakeet::ParakeetHParams;
++    using transcribe::parakeet::ParakeetModel;
++
++    transcribe_model * striding = nullptr;
++    CHECK(load("tokenizer_minimal_striding.gguf", &striding) == TRANSCRIBE_OK);
++    if (striding != nullptr) {
++        const auto * m = static_cast<const ParakeetModel *>(striding);
++        CHECK(m->hparams.enc_pre_encode_kind == ParakeetHParams::PreEncodeKind::Striding);
++        CHECK(m->hparams.pre_encode_stages() == 2);
++        CHECK(m->hparams.enc_att_context_left * m->hparams.enc_subsampling_factor == kLongformAttContext * 8);
++        CHECK(m->hparams.enc_att_context_right == m->hparams.enc_att_context_left);
++        CHECK(m->weights.pre_encode.conv2_w != nullptr &&
++              m->weights.pre_encode.conv2_w->ne[2] == m->hparams.enc_subsampling_channels);
++        CHECK(m->weights.pre_encode.conv3_w == nullptr && m->weights.pre_encode.conv5_w == nullptr &&
++              m->weights.pre_encode.conv6_w == nullptr);
++        transcribe_model_free(striding);
++    }
++
++    transcribe_model * plain = nullptr;
++    CHECK(load("tokenizer_minimal.gguf", &plain) == TRANSCRIBE_OK);
++    if (plain != nullptr) {
++        const auto * m = static_cast<const ParakeetModel *>(plain);
++        CHECK(m->hparams.enc_pre_encode_kind == ParakeetHParams::PreEncodeKind::DwStriding);
++        CHECK(m->hparams.pre_encode_stages() == 3);
++        CHECK(m->hparams.enc_att_context_left == kLongformAttContext);
++        transcribe_model_free(plain);
++    }
++
++    transcribe_model * unknown = nullptr;
++    CHECK(load("tokenizer_minimal_bad_subsampling.gguf", &unknown) == TRANSCRIBE_ERR_GGUF);
++    CHECK(unknown == nullptr);
++
++    if (g_failures > 0) {
++        std::fprintf(stderr, "\n%d assertion(s) FAILED\n", g_failures);
++    }
++    return g_failures == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
++}
