@@ -1,0 +1,11 @@
+Bitig Large 1.0
+Copyright 2026 Cagan Oflazoglu
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Bitig Large 1.0 is a fine-tune of openai/whisper-large-v3 (Apache License 2.0, Copyright OpenAI).
+
+Training data, as listed in README.md: ISSAI Turkish Speech Corpus (MIT), Voice of America Turkce staff-produced items
+(US public domain), Common Voice 17 and 27 tr (CC0-1.0), FLEURS tr (CC BY 4.0, Google). Common Voice 27 was obtained
+through the Mozilla Data Collective, whose terms ask that outputs made with the data are clearly disclosed to
+downstream users as machine-generated.

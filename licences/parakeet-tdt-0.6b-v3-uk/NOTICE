@@ -1,0 +1,17 @@
+parakeet-tdt-0.6b-v3-uk-Q8_0.gguf is derived from
+https://huggingface.co/ihnatov-yuri/parakeet-tdt-0.6b-v3-uk (commit
+5c4bcfaca501587beaedfd23b72a678bf7194de1, version 3) by Yurii Ihnatov, licensed
+under Creative Commons Attribution 4.0 International (CC-BY-4.0). That model is
+a fine-tune of https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3 by NVIDIA,
+also CC-BY-4.0.
+
+Modifications by vladkens: the model's model.safetensors, config.json and
+tokenizer.json were converted to GGUF with transcribe.cpp's
+scripts/convert-parakeet.py (https://github.com/handy-computer/transcribe.cpp,
+commit 5bb2deb2a4afb1fd50534ecb51cfcb521ef94944), with a profile for this
+variant added to the script's table at run time, which renames and re-lays-out
+the tensors and copies the tokenizer; it was then quantized to Q8_0 with
+transcribe-quantize from the same commit, which stores most weights at reduced
+numeric precision.
+
+The weights were not retrained or fine-tuned.

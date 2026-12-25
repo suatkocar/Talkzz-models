@@ -12,6 +12,35 @@ buzzasr-afrikaans-whisper-large-v3-Q5_K.gguf
   SHA-256 d7d7055291f296fe008338b62a4303cbfdf61a48c0bd73bfaa3463472f688813
 
 
+cohere-transcribe-2.0-Q4_K_M.gguf
+  Cohere Transcribe 2.0, for Arabic, Chinese, Dutch, English, French, German, Greek, Italian, Japanese, Korean, Polish, Portuguese, Spanish, Vietnamese
+  Cohere Transcribe 2.0 by Cohere and Cohere Labs, Apache 2.0, https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/handy-computer/cohere-transcribe-2.0-gguf/blob/c5ee570b152bafdede71a08da15a10526d889209/cohere-transcribe-2.0-Q4_K_M.gguf
+  SHA-256 27ce7f9d9a69bf00353e8d69a17a4a79f070fad993a3e836ab76514589da8890
+
+
+nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf
+  Nemotron 3.5 ASR Streaming 0.6B, 4 bit, for Arabic, Chinese, Hindi, Japanese, Korean, Vietnamese
+  Nemotron 3.5 ASR Streaming 0.6B by NVIDIA Corporation, OpenMDW 1.1, https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: OpenMDW 1.1, licences/upelis/LICENSE
+  The texts its maker, or whoever converted it, put beside it: licences/nemotron-3.5-asr-streaming-0.6b/
+  An exact copy of https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/blob/53ce288f69326b415aeef030cfcb02a08a8096dd/nemotron-3.5-asr-streaming-0.6b-Q4_K_M.gguf
+  SHA-256 41c99fa5fb6f3d35f68e79adc3e755eca2232a8d921178bd647b71194792b8fd
+
+
+Qwen3-ASR-0.6B-Q6_K.gguf
+  Qwen3-ASR 0.6B, for Arabic, Cantonese, Chinese, English, Filipino, French, German, Hindi, Indonesian, Japanese, Korean, Malay, Persian, Portuguese, Russian, Spanish, Vietnamese
+  Qwen3-ASR 0.6B by the Qwen team, Alibaba Cloud, Apache 2.0, https://huggingface.co/Qwen/Qwen3-ASR-0.6B
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/qwen3-asr-0.6b/
+  An exact copy of https://huggingface.co/handy-computer/Qwen3-ASR-0.6B-gguf/blob/7e7c69a577fa2725dfedbe34b5e999336e30a19b/Qwen3-ASR-0.6B-Q6_K.gguf
+  SHA-256 3b051f108f03c0c91bbe1a3b2c1ee15e3ed51e4caec2a48751b01f2a21441cc3
+
+
 lapillus-v3-armenian-Q8_0.gguf
   Lapillus-v3, for Armenian
   Lapillus-v3 by Davit Ghazaryan, CC BY 4.0, https://huggingface.co/davitlive5/Lapillus-v3
@@ -30,6 +59,37 @@ ggml-turbo-az-q5_0.bin
   The texts its maker, or whoever converted it, put beside it: licences/whisper-turbo-az/
   An exact copy of https://huggingface.co/anarnuriyev0/ses-models/blob/6ffe1c7a281e0f88124669d3bf6c97edc35e49c3/ggml-turbo-az-q5_0.bin
   SHA-256 73f1f5eaa8a33a1f7fe174b1f3f2141dea21c6a2210bb7849d779048813fd667
+
+
+canary-1b-v2-Q4_K_M.gguf
+  Canary 1B v2, for Bosnian, Danish, Dutch, English, French, German, Greek, Portuguese, Romanian, Russian, Spanish, Ukrainian
+  Canary 1B v2 by NVIDIA, CC BY 4.0, https://huggingface.co/nvidia/canary-1b-v2
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/canary-1b-v2/
+  An exact copy of https://huggingface.co/handy-computer/canary-1b-v2-gguf/blob/692af661b140183b60e44f55ad03c59e1e77d078/canary-1b-v2-Q4_K_M.gguf
+  SHA-256 49e0a67e219bec95a254c2348460b6350e75a7ac6f93a131e48244b4c7cb53b9
+
+
+nemotron-labs-unified-asr-0.6b-Q8_0.gguf
+  Nemotron Labs Unified ASR 0.6B, 8 bit, for Bulgarian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish, Ukrainian
+  Nemotron Labs Unified ASR 0.6B by NVIDIA Corporation, OpenMDW 1.1, https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: OpenMDW 1.1, licences/upelis/LICENSE
+  The texts its maker, or whoever converted it, put beside it: licences/nemotron-labs-unified-asr-0.6b/
+  An exact copy of https://huggingface.co/handy-computer/nemotron-labs-unified-asr-0.6b-gguf/blob/b4e9896606dea32ab54d35ad8751e54864fb1af2/nemotron-labs-unified-asr-0.6b-Q8_0.gguf
+  SHA-256 53af479a0b724cf53a4c60931bac1808f5cee6d3c0fe52bbd29a310ad8fd662c
+
+
+orukeet-Q4_K_M.gguf
+  Orukeet, for Bulgarian, Czech, Danish, Dutch, English, Finnish, French, German, Greek, Portuguese, Romanian, Russian, Spanish, Swedish, Ukrainian
+  Orukeet by Oruk, built on Parakeet-TDT v3; weights on Hugging Face; CC BY-SA 4.0. https://oruk.ai/models/orukeet, https://huggingface.co/oruk/orukeet
+  Trained further from parakeet-tdt-0.6b-v3 by NVIDIA (CC BY 4.0).
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: CC BY-SA 4.0, licences/CC-BY-SA-4.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/orukeet/
+  An exact copy of https://huggingface.co/handy-computer/orukeet-gguf/blob/c5511a3850fce1cbbfa5d94ef815966e1d99275f/orukeet-Q4_K_M.gguf
+  SHA-256 ead20f27cef24a39c2c8ad262bff88c3b5e0d4b514ff761cf7a08c5e172ccd9e
 
 
 Qwen3-ASR-0.6B-Cantonese-HK-transcribe-cpp-Q6_K.gguf
@@ -70,6 +130,56 @@ cohere-transcribe-2.0-nano-Q4_K_M.gguf
   SHA-256 96685bb54510d43e6cd7c729d02931a232466721cc4de3cec5d5d4f3438bcf81
 
 
+nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf
+  Nemotron 3.5 ASR Streaming 0.6B, 8 bit, for English, Turkish
+  Nemotron 3.5 ASR Streaming 0.6B by NVIDIA Corporation, OpenMDW 1.1, https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: OpenMDW 1.1, licences/upelis/LICENSE
+  The texts its maker, or whoever converted it, put beside it: licences/nemotron-3.5-asr-streaming-0.6b/
+  An exact copy of https://huggingface.co/handy-computer/nemotron-3.5-asr-streaming-0.6b-gguf/blob/53ce288f69326b415aeef030cfcb02a08a8096dd/nemotron-3.5-asr-streaming-0.6b-Q8_0.gguf
+  SHA-256 b94545b313b3223fda7b2857a52681da813935c2127643d1e9ff0c23d988089c
+
+
+Qwen3-ASR-1.7B-Q5_K_M.gguf
+  Qwen3-ASR 1.7B, for English, Turkish
+  Qwen3-ASR 1.7B by the Qwen team, Alibaba Cloud, Apache 2.0, https://huggingface.co/Qwen/Qwen3-ASR-1.7B
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/qwen3-asr-1.7b/
+  An exact copy of https://huggingface.co/handy-computer/Qwen3-ASR-1.7B-gguf/blob/0e0a596e3959c3f3f2ab7d443a5b6f0f4a4bba6f/Qwen3-ASR-1.7B-Q5_K_M.gguf
+  SHA-256 034c557fe92ff8fcd9a9c041cbdaad347be0a86a58d3a348f63cf3f0180879d0
+
+
+parakeet-tdt_ctc-110m-Q4_K_M.gguf
+  Parakeet TDT-CTC 110M, for English
+  Parakeet TDT-CTC 110M by NVIDIA NeMo and Suno, CC BY 4.0, https://huggingface.co/nvidia/parakeet-tdt_ctc-110m
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/parakeet-tdt_ctc-110m/
+  An exact copy of https://huggingface.co/handy-computer/parakeet-tdt_ctc-110m-gguf/blob/1c3f0d5378fdd358905cc410a93ed9e64f52d170/parakeet-tdt_ctc-110m-Q4_K_M.gguf
+  SHA-256 486414fd90185a8c8a4ced7c123cfb133ff4f7958426c6b8bd9049946b56b448
+
+
+parakeet-unified-en-0.6b-Q4_K_M.gguf
+  Parakeet Unified EN 0.6B, for English
+  Licensed by NVIDIA Corporation under the NVIDIA Open Model License: Parakeet Unified EN 0.6B, https://huggingface.co/nvidia/parakeet-unified-en-0.6b
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: NVIDIA Open Model License, licences/parakeet-unified-en-0.6b/LICENSE
+  The texts its maker, or whoever converted it, put beside it: licences/parakeet-unified-en-0.6b/
+  An exact copy of https://huggingface.co/handy-computer/parakeet-unified-en-0.6b-gguf/blob/843b1b175ace04f5a89d379c79e2518c0d065b25/parakeet-unified-en-0.6b-Q4_K_M.gguf
+  SHA-256 a8bf3de2b393bd14ead5a858c3748d5e3b07a20fdeabdd3b498fba4f463fa929
+
+
+openramble-voice-v3-Q4_K_M.gguf
+  OpenRamble Voice v3, for English, French, German, Portuguese, Russian, Spanish
+  OpenRamble Voice v3 by Mik Wiseman (WaiWai, LLC), CC BY 4.0, https://huggingface.co/mikwiseman/openramble-voice-v3
+  Trained further from Parakeet Ultra by Moondream, which is based on parakeet-tdt-0.6b-v3 by NVIDIA (both CC BY 4.0).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/openramble-voice-v3/
+  An exact copy of https://huggingface.co/mikwiseman/openramble-voice-v3-gguf/blob/23ce47a5671552e4118d420b5022a1910f1b9d63/openramble-voice-v3-Q4_K_M.gguf
+  SHA-256 ef6e64d593d261ad2110925d0fe08c3b8cce0ea331852c886c4aa8baa2af83d2
+
+
 whisper-large-v3-turbo-et-verbatim-2604-q4_0.bin
   Whisper large v3 turbo, Estonian, for Estonian
   Whisper large v3 turbo Estonian, verbatim, by the Laboratory of Language Technology, Tallinn University of Technology (Aivo Olev, Tanel Alumäe), MIT, https://huggingface.co/TalTechNLP/whisper-large-v3-turbo-et-verbatim-2604
@@ -78,6 +188,16 @@ whisper-large-v3-turbo-et-verbatim-2604-q4_0.bin
   Licence: MIT, licences/MIT.txt
   An exact copy of https://huggingface.co/Aivo/whisper-large-v3-turbo-et-verbatim-2604-ggml/blob/e2662ad36c2f0588633dddbed3564c30fa7ea967/ggml-model-q4_0.bin, which is called ggml-model-q4_0.bin there
   SHA-256 b3786e0e258ab61c0129ca661abbabd7a328677a818b850aad45f539c27f4bf2
+
+
+nemotron-labs-unified-asr-0.6b-Q4_K_M.gguf
+  Nemotron Labs Unified ASR 0.6B, 4 bit, for French, German, Spanish
+  Nemotron Labs Unified ASR 0.6B by NVIDIA Corporation, OpenMDW 1.1, https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: OpenMDW 1.1, licences/upelis/LICENSE
+  The texts its maker, or whoever converted it, put beside it: licences/nemotron-labs-unified-asr-0.6b/
+  An exact copy of https://huggingface.co/handy-computer/nemotron-labs-unified-asr-0.6b-gguf/blob/b4e9896606dea32ab54d35ad8751e54864fb1af2/nemotron-labs-unified-asr-0.6b-Q4_K_M.gguf
+  SHA-256 60135c7fea8cfcce6df60da3edfc2de7cd372238b6dc32f8308d1e1b78eb3e21
 
 
 nos-galician-whisper-large-v3-turbo-Q4_K.gguf
@@ -138,6 +258,16 @@ nvidia-fastconformer-kazakh-russian-Q8_0.gguf
   Changed for Talkzz: The weights of nvidia/stt_kk_ru_fastconformer_hybrid_large as published by NVIDIA, written in the GGUF format of transcribe.cpp, the large matrices rounded to 8 bit. Nothing was trained further. Its second decoder (CTC) is left out.
   Made from https://huggingface.co/nvidia/stt_kk_ru_fastconformer_hybrid_large/blob/210ec96475d6eea3a0adaeb95d8180c167aadae1/stt_kk_ru_fastconformer_hybrid_large.nemo
   SHA-256 4d17a1320c8e2ab0aa7701afbcca83e24c36c2fafe8261226c93d064d45d42c3
+
+
+koasr-nano-450m-v5.1.3-Q8_0.gguf
+  KoASR Nano 450M v5.1.3, for Korean
+  KoASR Nano 450M v5.1.3 by Woonggi Min (minpeter), Apache 2.0, https://huggingface.co/minpeter/koasr-nano-450m
+  Trained further from Cohere Transcribe 2.0 Nano by Cohere Labs (Apache 2.0). Its DATA_ATTRIBUTION.md names the recordings.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/koasr-nano-450m/
+  An exact copy of https://huggingface.co/minpeter/koasr-nano-450m-gguf/blob/f052263e538c844f503483e1acc9aaec262c75d9/koasr-nano-450m-v5.1.3-Q8_0.gguf
+  SHA-256 6d622caeccf1562ae0ba5a58f62c0210abed43f0be16b093015fbf25ab18c93d
 
 
 whisper-large-v3-lv-late-cv19-q4_k.bin
@@ -201,6 +331,15 @@ nb-whisper-small-q5_0.bin
   SHA-256 2a9025afb6e825fc4ae6a46671e0cb2f43e62f1dec87270deea6fe61b5285a20
 
 
+pianissimo-no-Q4_K_M.gguf
+  Pianissimo for Norwegian, for Norwegian
+  Pianissimo for Norwegian by Klang, CC BY 4.0, https://huggingface.co/KlangAI/pianissimo-no
+  Trained further from parakeet-tdt-0.6b-v3 by NVIDIA (CC BY 4.0).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  An exact copy of https://huggingface.co/KlangAI/pianissimo-no-gguf/blob/5ed9d63ae367a4e9d8e0136452d63882c1bbecf8/pianissimo-no-Q4_K_M.gguf
+  SHA-256 108cfbfc3f4b5b716f965f0e396e0ab9e9d9bc93b23f5c1f2a4f4cf90c933fb4
+
+
 whisper-large-v3-turbo-persian-Q4_K_M.gguf
   Whisper large v3 turbo, Persian, for Persian
   Whisper large v3 turbo, Persian, by givia, CC BY 4.0, https://huggingface.co/givia/whisper-large-v3-turbo-persian
@@ -209,6 +348,16 @@ whisper-large-v3-turbo-persian-Q4_K_M.gguf
   Licence: CC BY 4.0, licences/CC-BY-4.0.txt
   An exact copy of https://huggingface.co/givia/whisper-large-v3-turbo-persian-gguf/blob/2016bfae1540e1bcd3bc97aab53bbf02a91b1760/whisper-large-v3-turbo-persian-Q4_K_M.gguf
   SHA-256 43f7fe2f3b3eb9b1f24274f6c9d720ec54f708143650c1871d547f1b09ddbbb6
+
+
+Sped_ParakeetRomanian_110M_TDT-CTC-Q8_0.gguf
+  SpeD Parakeet Romanian 110M, for Romanian
+  SpeD_ParakeetRo_110M_TDT-CTC by Gabriel Pirlogeanu, Alexandru-Lucian Georgescu and Horia Cucu, Apache 2.0, https://huggingface.co/gabrielpirlo/Sped_ParakeetRomanian_110M_TDT-CTC
+  Trained further from parakeet-tdt_ctc-110m by NVIDIA (CC BY 4.0).
+  Converted and rounded by jonah1024.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  An exact copy of https://huggingface.co/jonah1024/Sped_ParakeetRomanian_110M_TDT-CTC_gguf/blob/0780e8747e6bf74c3625fe675779abdfa3c18d12/Sped_ParakeetRomanian_110M_TDT-CTC-Q8_0.gguf
+  SHA-256 53be285bbeb116bcba981e3887150e738d03b3cb968f13e77ff34c6906c9738a
 
 
 addis-scribe-swahili-streaming-Q4_K_M.gguf
@@ -228,6 +377,15 @@ kb-whisper-small-q5_0.bin
   Licence: Apache 2.0, licences/Apache-2.0.txt
   An exact copy of https://huggingface.co/KBLab/kb-whisper-small/blob/3564d61a42fc210ceaa55a22a96dd64478959c78/ggml-model-q5_0.bin, which is called ggml-model-q5_0.bin there
   SHA-256 6768836a51abc902e420c613153e6d418c90ea2774e913274d02ab23170225b7
+
+
+pianissimo-sv-Q4_K_M.gguf
+  Pianissimo for Swedish, for Swedish
+  Pianissimo for Swedish by Klang, CC BY 4.0, https://huggingface.co/KlangAI/pianissimo-sv
+  Trained further from parakeet-tdt-0.6b-v3 by NVIDIA (CC BY 4.0).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  An exact copy of https://huggingface.co/KlangAI/pianissimo-sv-gguf/blob/3db1f0f9e0e8a26cf367416f5238420728332874/pianissimo-sv-Q4_K_M.gguf
+  SHA-256 137c7c5737d3a3df16c42d7a1b9bd0ea01ec92634a8c4657334eef770fe04715
 
 
 sravaani-1.5-Q4_K_M.gguf
@@ -260,6 +418,16 @@ pathumma-thai-fastconformer-Q8_0.gguf
   SHA-256 dea7b785b9ed171c9b5113ab28bda5f906def64f90b350054891d480f661e030
 
 
+lomasub-open-Q8_0.gguf
+  Lomasub Open, for Thai
+  Lomasub Open by Nawawit Kessaraphong (Lomasub), Apache 2.0, https://huggingface.co/lomasub/lomasub-open
+  Trained further from Whisper small by OpenAI (Apache 2.0).
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/lomasub-open/
+  An exact copy of https://huggingface.co/lomasub/lomasub-open-hex/blob/18357ce969563e2e52c2506fecebbc879044259d/lomasub-open-Q8_0.gguf
+  SHA-256 187010a36ffc7000c508e3a511dd4be3923e63e6aa2ebcdcdd02caaa764f10bf
+
+
 thewhisper-large-v3-turbo-Q4_K.gguf
   TheWhisper large v3 turbo, for Bengali, Bulgarian, Czech, Danish, Filipino, Finnish, French, Hindi, Hungarian, Indonesian, Malay, Polish, Romanian, Russian, Slovak, Slovenian, Turkish, Vietnamese
   TheWhisper large v3 turbo by TheStage AI, CC BY 4.0, https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo
@@ -268,6 +436,16 @@ thewhisper-large-v3-turbo-Q4_K.gguf
   Changed for Talkzz: The weights of TheStageAI/thewhisper-large-v3-turbo as published by TheStage AI, written in the GGUF format of transcribe.cpp, the large matrices rounded to 4 bit. Nothing was trained further.
   Made from https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/blob/6990767a4b1c15bd7d3a77ba6953236bc8acdb1d/model.safetensors
   SHA-256 62d2c88fc5f85e536c8dc59a3856f189af14e98594222a23508c17664ecf2dca
+
+
+ggml-bitig-large-v1.0-q5_0.bin
+  Bitig Large 1.0, for Turkish
+  Bitig Large 1.0 by Çağan Oflazoğlu (turkish-sa-asr), Apache 2.0, https://huggingface.co/turkish-sa-asr/bitig-large-v1.0
+  Trained further from Whisper large v3 by OpenAI (Apache 2.0). The maker's NOTICE goes along with the file.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/bitig-large-v1.0/
+  An exact copy of https://huggingface.co/turkish-sa-asr/bitig-large-v1.0/blob/6c33b0f0d82c4822eaf6ec9258ef37c494d85ec3/ggml/ggml-bitig-large-v1.0-q5_0.bin
+  SHA-256 ce454dcd9527d0fb17a081f360b5dea4c1d04d3b99a91db82643feae067e0130
 
 
 parakeet-ultra-Q4_K_M.gguf
@@ -281,6 +459,16 @@ parakeet-ultra-Q4_K_M.gguf
   SHA-256 c69b7a5f9071a7afd8a1818ef7ae542c386c4b01ed0cac380c19a99947646bf9
 
 
+parakeet-tdt-0.6b-v3-uk-Q8_0.gguf
+  Parakeet UK v3, for Ukrainian
+  Yuri Ihnatov (https://ihnatov.nl), fine-tuned from NVIDIA Parakeet TDT 0.6B v3 (CC BY 4.0). Parakeet UK v3, CC BY 4.0, https://huggingface.co/ihnatov-yuri/parakeet-tdt-0.6b-v3-uk
+  Converted and rounded by vladkens.
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/parakeet-tdt-0.6b-v3-uk/
+  An exact copy of https://huggingface.co/vladkens/parakeet-tdt-0.6b-v3-uk-gguf/blob/df469cd0d1944c4368bef64a37c7f0393d00b42c/parakeet-tdt-0.6b-v3-uk-Q8_0.gguf
+  SHA-256 7645a16ed64f5ceb12e6b4a3cd82558dbbc7e1d505842d08a534ecfdfa471d2d
+
+
 urdu-whisper-turbo-Q5_K_M.gguf
   Urdu Whisper Turbo, for Urdu
   Urdu Whisper Turbo by umairmukati, CC BY-SA 4.0, https://huggingface.co/umairmukati/urdu-whisper-turbo
@@ -288,3 +476,23 @@ urdu-whisper-turbo-Q5_K_M.gguf
   Licence: CC BY-SA 4.0, licences/CC-BY-SA-4.0.txt
   An exact copy of https://huggingface.co/umairmukati/urdu-whisper-turbo/blob/ece8c4584a97390e737898af264a4385978d1564/urdu-whisper-turbo-Q5_K_M.gguf
   SHA-256 5e6ee6044b90209710603d0e97e2b00165282d8f7f7c49e0902ab8c50ea256f5
+
+
+urdu-fastconformer-Q8_0.gguf
+  Urdu FastConformer, for Urdu
+  Urdu FastConformer by umairmukati, CC BY 4.0, https://huggingface.co/umairmukati/urdu-fastconformer
+  Trained further from parakeet-tdt_ctc-110m by NVIDIA (CC BY 4.0).
+  Licence: CC BY 4.0, licences/CC-BY-4.0.txt
+  An exact copy of https://huggingface.co/umairmukati/urdu-fastconformer/blob/bb7454e1cb0d8df06b0d0ffaf46bf24efb323f91/urdu-fastconformer-Q8_0.gguf
+  SHA-256 564e06e051ae8336a61594fbbdc8b8a01c8bef6d35dafc814e489e591c43b625
+
+
+lang-id-voxlingua107-ecapa-Q8_0.gguf
+  Language listener (ECAPA-TDNN, VoxLingua107): tells the app which language it hears
+  lang-id-voxlingua107-ecapa by SpeechBrain, Apache 2.0, https://huggingface.co/speechbrain/lang-id-voxlingua107-ecapa
+  Trained on VoxLingua107 by Tallinn University of Technology (CC BY 4.0).
+  Written as GGUF and rounded by Handy Computer, the maker of transcribe.cpp.
+  Licence: Apache 2.0, licences/Apache-2.0.txt
+  The texts its maker, or whoever converted it, put beside it: licences/lang-id-voxlingua107-ecapa/
+  An exact copy of https://huggingface.co/handy-computer/lang-id-voxlingua107-ecapa-gguf/blob/e59f0f3847e77723b7d58447ef9456fa0c7e9436/lang-id-voxlingua107-ecapa-Q8_0.gguf
+  SHA-256 063e6cb0af3d53085fc7d68356dfde5ecee2ffa7bc79855f7e4ff930081bfe3a
